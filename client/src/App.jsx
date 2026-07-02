@@ -1,9 +1,41 @@
-import React from 'react'
+import React from "react";
+import { Routes } from "react-router-dom";
+import Tweets from "./pages/Tweets";
+import Playlist from "./pages/Playlist";
+import LikedVideos from "./pages/LikedVideos";
+import Profile from "./pages/Profile";
+import Upload from "./pages/Upload";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Home from "./pages/Home";
+import VideoPlayer from "./pages/VideoPlayer";
+import Layout from "./components/Layout";
+import Regsiter from "./pages/Regsiter";
+import Login from "./pages/Login";
+
 
 const App = () => {
   return (
-    <div>App</div>
-  )
-}
+    <Routes>
+      {/* public routes - no sidebar */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Regsiter />} />
 
-export default App
+      {/* all pages inside one layout */}
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/video/:id" element={<VideoPlayer />} />
+
+        {/* protected routes */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/upload" element={<Upload />} />
+          <Route path="/profile/:userId" element={<Profile />} />
+          <Route path="/liked" element={<LikedVideos />} />
+          <Route path="/playlist" element={<Playlist />} />
+          <Route path="/tweets" element={<Tweets />} />
+        </Route>
+      </Route>
+    </Routes>
+  );
+};
+
+export default App;
