@@ -72,7 +72,9 @@ const registerController = asyncHandler(async (req, res) => {
     email,
     fullname,
     avatar: { url: avatar.url, public_id: avatar.public_id },
-    coverImage: { url: coverImage.url, public_id: coverImage.public_id } || "",
+    coverImage: coverImage
+      ? { url: coverImage.url, public_id: coverImage.public_id }
+      : null,
     password,
   });
 

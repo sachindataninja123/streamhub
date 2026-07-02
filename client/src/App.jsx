@@ -8,14 +8,16 @@ import Upload from "./pages/Upload";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Home from "./pages/Home";
 import VideoPlayer from "./pages/VideoPlayer";
-import Layout from "./components/Layout";import Auth from "./pages/Auth";
-
+import Layout from "./components/Layout";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 const App = () => {
   return (
     <Routes>
       {/* public routes - no sidebar */}
-      <Route path="/auth" element={<Auth />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
 
       {/* all pages inside one layout */}
       <Route element={<Layout />}>
