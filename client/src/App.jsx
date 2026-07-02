@@ -1,5 +1,5 @@
 import React from "react";
-import { Routes } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import Tweets from "./pages/Tweets";
 import Playlist from "./pages/Playlist";
 import LikedVideos from "./pages/LikedVideos";
@@ -8,17 +8,14 @@ import Upload from "./pages/Upload";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Home from "./pages/Home";
 import VideoPlayer from "./pages/VideoPlayer";
-import Layout from "./components/Layout";
-import Regsiter from "./pages/Regsiter";
-import Login from "./pages/Login";
+import Layout from "./components/Layout";import Auth from "./pages/Auth";
 
 
 const App = () => {
   return (
     <Routes>
       {/* public routes - no sidebar */}
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Regsiter />} />
+      <Route path="/auth" element={<Auth />} />
 
       {/* all pages inside one layout */}
       <Route element={<Layout />}>
