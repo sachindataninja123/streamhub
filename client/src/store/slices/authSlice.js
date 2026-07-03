@@ -11,10 +11,10 @@ const authSlice = createSlice({
   initialState,
   reducers: {
     login: (state, action) => {
-      state.user = action.payload.user;
-      state.accessToken = action.payload.accessToken;
+      state.user = action.payload.data.user;
+      state.accessToken = action.payload.data.accessToken;
       state.isLoggedIn = true;
-      localStorage.setItem("token", action.payload.accessToken);
+      localStorage.setItem("token", action.payload.data.accessToken);
     },
     logout: (state) => {
       state.user = null;

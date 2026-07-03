@@ -12,6 +12,7 @@ import Layout from "./components/Layout";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 
+
 const App = () => {
   return (
     <Routes>
@@ -31,6 +32,7 @@ const App = () => {
           <Route path="/liked" element={<LikedVideos />} />
           <Route path="/playlist" element={<Playlist />} />
           <Route path="/tweets" element={<Tweets />} />
+          <Route path="/profile" element={<Profile />} />
         </Route>
       </Route>
     </Routes>

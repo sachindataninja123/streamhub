@@ -1,14 +1,48 @@
-import React from "react";
 import { NavLink } from "react-router-dom";
+import { House, Heart, ListVideo, User, MessageCircle } from "lucide-react";
 
 const Sidebar = () => {
   return (
-    <aside>
-      <NavLink to="/"> 🏠 Home </NavLink>
-      <NavLink to="/liked"> 👍 Liked Videos </NavLink>
-      <NavLink to="/playlist"> 📋 Playlist </NavLink>
-      <NavLink to="/tweets"> 🐦 Tweets </NavLink>
-      <NavLink to="/profile"> 👤 Profile </NavLink>
+    <aside className="w-60 h-[calc(100vh-64px)] sticky top-16 border-r border-zinc-800 p-4 flex flex-col gap-2">
+      <NavLink
+        to="/"
+        className="flex items-center gap-4 p-3 rounded-xl hover:bg-zinc-900"
+      >
+        <House size={22} />
+        Home
+      </NavLink>
+
+      <NavLink
+        to="/liked"
+        className="flex items-center gap-4 p-3 rounded-xl hover:bg-zinc-900"
+      >
+        <Heart size={22} />
+        Liked
+      </NavLink>
+
+      <NavLink
+        to="/playlist"
+        className="flex items-center gap-4 p-3 rounded-xl hover:bg-zinc-900"
+      >
+        <ListVideo size={22} />
+        Playlist
+      </NavLink>
+
+      <NavLink
+        to="/tweets"
+        className="flex items-center gap-4 p-3 rounded-xl hover:bg-zinc-900"
+      >
+        <MessageCircle size={22} />
+        Tweets
+      </NavLink>
+
+      <NavLink
+        to="/profile"
+        className="flex items-center gap-4 p-3 rounded-xl hover:bg-zinc-900"
+      >
+        <User size={22} />
+        Profile
+      </NavLink>
     </aside>
   );
 };

@@ -30,7 +30,7 @@ const Login = () => {
       });
 
       dispatch(login(data));
-
+      
       navigate("/");
     } catch (err) {
       setError(err.response?.data?.message || "Login failed");
