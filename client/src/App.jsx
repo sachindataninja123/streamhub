@@ -11,7 +11,7 @@ import VideoPlayer from "./pages/VideoPlayer";
 import Layout from "./components/Layout";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-
+import EditProfile from "./pages/EditProfile";
 
 const App = () => {
   return (
@@ -29,6 +29,7 @@ const App = () => {
         <Route element={<ProtectedRoute />}>
           <Route path="/upload" element={<Upload />} />
           <Route path="/profile/:userId" element={<Profile />} />
+          <Route path="/edit-profile" element={<EditProfile />} />
           <Route path="/liked" element={<LikedVideos />} />
           <Route path="/playlist" element={<Playlist />} />
           <Route path="/tweets" element={<Tweets />} />

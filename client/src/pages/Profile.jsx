@@ -1,6 +1,15 @@
-import { Calendar, Mail, User, Camera, Pencil, Image } from "lucide-react";
+import {
+  Calendar,
+  Mail,
+  User,
+  Camera,
+  Pencil,
+  Image,
+  LogOut,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { getCurrentUser } from "../services/auth.service";
+import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 
 const Profile = () => {
@@ -36,11 +45,6 @@ const Profile = () => {
         />
 
         <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
-
-        <button className="absolute bottom-6 right-6 flex items-center gap-2 bg-white text-zinc-800 px-5 py-2 rounded-full shadow-lg hover:bg-zinc-100 transition">
-          <Image size={18} />
-          Change Cover
-        </button>
       </div>
 
       {/* Main Content */}
@@ -58,7 +62,7 @@ const Profile = () => {
 
           {/* User Info */}
           <div className="flex-1 pb-6">
-            <h1 className="text-3xl font-semibold text-zinc-900">
+            <h1 className="text-3xl mt-3 font-semibold text-zinc-900">
               {user.fullname}
             </h1>
 
@@ -67,15 +71,21 @@ const Profile = () => {
 
           {/* Buttons */}
           <div className="flex flex-wrap gap-4 pb-6">
-            <button className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-xl font-medium transition">
+            <Link
+              to="/edit-profile"
+              className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-xl font-medium transition"
+            >
               <Pencil size={18} />
               Edit Profile
-            </button>
+            </Link>
 
-            <button className="flex items-center gap-2 border border-zinc-300 bg-white hover:bg-zinc-100 px-6 py-3 rounded-xl transition">
+            <Link
+              to="/edit-profile"
+              className="flex items-center gap-2 border border-zinc-300 bg-white hover:bg-zinc-100 px-6 py-3 rounded-xl transition"
+            >
               <Camera size={18} />
               Change Avatar
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -149,6 +159,7 @@ const Profile = () => {
               </div>
             </div>
 
+            {/* Date Joined */}
             <div className="flex gap-4">
               <Calendar className="text-red-600 mt-1" />
 
@@ -159,6 +170,13 @@ const Profile = () => {
                   {new Date(user.createdAt).toLocaleDateString()}
                 </p>
               </div>
+            </div>
+
+            <div className="flex gap-4">
+              <button className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-lg transition-all  duration-200">
+                <LogOut size={18} />
+                <span>Logout</span>
+              </button>
             </div>
           </div>
         </div>

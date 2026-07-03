@@ -30,3 +30,31 @@ export const getCurrentUser = async () => {
     throw error;
   }
 };
+
+export const updateAccount = async (data) => {
+  try {
+    const res = await api.patch("/users/update-details", data);
+
+    return res.data;
+  } catch (error) {
+    console.log("Update Account error", error);
+  }
+};
+
+export const updateAvatar = async (formData) => {
+  try {
+    const res = await api.patch("/users/update-avatar", formData);
+    return res.data;
+  } catch (error) {
+    console.log("Avatar updation error: ", error);
+  }
+};
+
+export const updateCoverImage = async (formData) => {
+  try {
+    const res = await api.patch("/users/update-coverImage", formData);
+    return res.data;
+  } catch (error) {
+    console.log("CoverImage updation error: ", error);
+  }
+};
