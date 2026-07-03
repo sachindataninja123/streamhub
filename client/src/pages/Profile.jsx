@@ -1,8 +1,18 @@
 import { Calendar, Mail, User, Camera, Pencil, Image } from "lucide-react";
+import { useEffect, useState } from "react";
+import { getCurrentUser } from "../services/auth.service";
 import { useSelector } from "react-redux";
 
 const Profile = () => {
   const user = useSelector((state) => state.auth.user);
+
+  if (!user) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        Loading...
+      </div>
+    );
+  }
 
   if (!user) {
     return (
@@ -13,7 +23,7 @@ const Profile = () => {
   }
 
   return (
-    <div className="min-h-screen w-full bg-zinc-100">
+    <div className="min-h-screen bg-zinc-100 ">
       {/* Cover Image */}
       <div className="relative h-70 w-full bg-zinc-900">
         <img
@@ -34,7 +44,7 @@ const Profile = () => {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-8">
+      <div className="w-full mx-auto px-8">
         {/* Header */}
         <div className="relative -mt-24 flex flex-col lg:flex-row lg:items-end gap-8">
           {/* Avatar */}
@@ -48,7 +58,7 @@ const Profile = () => {
 
           {/* User Info */}
           <div className="flex-1 pb-6">
-            <h1 className="text-3xl font-bold text-zinc-900">
+            <h1 className="text-3xl font-semibold text-zinc-900">
               {user.fullname}
             </h1>
 

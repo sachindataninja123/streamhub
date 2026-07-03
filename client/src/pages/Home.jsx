@@ -7,8 +7,8 @@ const videos = new Array(20).fill(null);
 
 const Home = () => {
   return (
-    <div className=" min-h-screen text-white">
-      <main className="flex-1 overflow-y-auto">
+    <div className="min-h-screen text-white">
+      <main className="flex-1 overflow-y-auto w-full">
         <Category />
 
         <div
