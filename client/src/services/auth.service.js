@@ -58,3 +58,12 @@ export const updateCoverImage = async (formData) => {
     console.log("CoverImage updation error: ", error);
   }
 };
+
+export const logoutUser = async () => {
+  try {
+    const res = await api.post("/users/logout");
+    return res.data;
+  } catch (error) {
+    console.log("Logout error: ", error);
+  }
+};

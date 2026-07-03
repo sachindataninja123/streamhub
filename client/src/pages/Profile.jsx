@@ -8,12 +8,26 @@ import {
   LogOut,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { getCurrentUser } from "../services/auth.service";
-import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { getCurrentUser, logoutUser } from "../services/auth.service";
+import { Link, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { logout } from "../store/slices/authSlice";
 
 const Profile = () => {
   const user = useSelector((state) => state.auth.user);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+      dispatch(logout());
+
+      navigate("/login", { replace: true });
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   if (!user) {
     return (
@@ -173,7 +187,10 @@ const Profile = () => {
             </div>
 
             <div className="flex gap-4">
-              <button className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-lg transition-all  duration-200">
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-lg transition-all duration-200 active:scale-95"
+              >
                 <LogOut size={18} />
                 <span>Logout</span>
               </button>
