@@ -2,10 +2,45 @@ import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
 import Category from "../components/Category";
 import VideoCard from "../components/VideoCard";
-
-const videos = new Array(20).fill(null);
+import { useDispatch, useSelector } from "react-redux";
+import { useEffect } from "react";
+import { setLoading } from "../store/slices/authSlice";
+import { getAllVideos } from "../services/Video.service";
+import { setError, setVideos } from "../store/slices/videoSlice";
 
 const Home = () => {
+  const dispatch = useDispatch();
+
+  const { videos, loading } = useSelector((state) => state.video);
+
+  useEffect(() => {
+    fetchVideos();
+  }, []);
+
+  const fetchVideos = async () => {
+    try {
+      dispatch(setLoading(true));
+
+      const res = await getAllVideos();
+
+      dispatch(setVideos(res.data.docs));
+    } catch (error) {
+      dispatch(
+        setError(error.response?.data?.message || "Failed to fetch Videos"),
+      );
+    } finally {
+      dispatch(setLoading(false));
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center h-[70vh]">
+        <p className="text-lg">Loading videos...</p>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen text-white">
       <main className="flex-1 overflow-y-auto w-full">
@@ -18,9 +53,13 @@ const Home = () => {
                           lg:grid-cols-3
                           xl:grid-cols-4"
         >
-          {videos.map((_, index) => (
-            <VideoCard key={index} />
-          ))}
+          {!loading && videos.length === 0 ? (
+            <div className="col-span-full text-center py-20 text-gray-500">
+              No videos uploaded yet.
+            </div>
+          ) : (
+            videos.map((video) => <VideoCard key={video._id} video={video} />)
+          )}
         </div>
       </main>
     </div>

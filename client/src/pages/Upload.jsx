@@ -3,6 +3,7 @@ import { Upload, Image, Video } from "lucide-react";
 import { useDispatch } from "react-redux";
 import { addVideo, setUploading } from "../store/slices/videoSlice";
 import { uploadVideos } from "../services/Video.service";
+import { useNavigate } from "react-router-dom";
 
 const UploadVideo = () => {
   const [title, setTitle] = useState("");
@@ -14,7 +15,8 @@ const UploadVideo = () => {
   const [videoPreview, setVideoPreview] = useState("");
   const [thumbnailPreview, setThumbnailPreview] = useState("");
 
-  const disPatch = useDispatch();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const handleVideoChange = (e) => {
     const file = e.target.files[0];
@@ -49,18 +51,28 @@ const UploadVideo = () => {
     formData.append("thumbnail", thumbnail);
 
     try {
-      disPatch(setUploading(true));
+      dispatch(setUploading(true));
 
-      const res = await uploadVideos(formData);
+      const { data } = await uploadVideos(formData);
 
-      disPatch(addVideo(res.data.data));
+      dispatch(addVideo(data.data));
+
+      setTitle("");
+      setDescription("");
+      setVideoFile(null);
+      setThumbnail(null);
+      setVideoPreview("");
+      setThumbnailPreview("");
 
       // toast.success("Video uploaded successfully");
+
+      navigate("/");
     } catch (error) {
-      console.error("error in uploading video: ", error);
-      // toast.error(error.response?.data?.message || "Upload failed");
+      console.error(error);
+
+      alert(error.response?.data?.message || "Failed to upload video.");
     } finally {
-      disPatch(setUploading(false));
+      dispatch(setUploading(false));
     }
   };
 
