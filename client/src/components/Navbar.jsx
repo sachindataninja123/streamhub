@@ -1,5 +1,6 @@
 import { Search, Bell, Upload } from "lucide-react";
 import { useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   const user = useSelector((state) => state.auth.user);
@@ -20,9 +21,9 @@ const Navbar = () => {
       </div>
 
       <div className="flex items-center gap-5  ">
-        <div className="cursor-pointer">
+        <Link to="/upload" className="cursor-pointer">
           <Upload />
-        </div>
+        </Link>
 
         <div className="cursor-pointer">
           <Bell />

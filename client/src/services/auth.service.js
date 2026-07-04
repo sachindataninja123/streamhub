@@ -41,6 +41,15 @@ export const updateAccount = async (data) => {
   }
 };
 
+export const updatePassword = async (data) => {
+  try {
+    const res = await api.patch("/users/change-password", data);
+    return res.data;
+  } catch (error) {
+    console.log("Password update error: ", error);
+  }
+};
+
 export const updateAvatar = async (formData) => {
   try {
     const res = await api.patch("/users/update-avatar", formData);

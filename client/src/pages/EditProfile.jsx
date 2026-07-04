@@ -5,6 +5,7 @@ import {
   updateAccount,
   updateAvatar,
   updateCoverImage,
+  updatePassword,
 } from "../services/auth.service";
 import { setUser } from "../store/slices/authSlice";
 
@@ -14,6 +15,9 @@ const EditProfile = () => {
 
   const [fullname, setFullname] = useState(user?.fullname || "");
   const [username, setUsername] = useState(user?.username || "");
+
+  const [password, setPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
 
   const [avatar, setAvatar] = useState(null);
   const [coverImage, setCoverImage] = useState(null);
@@ -44,6 +48,29 @@ const EditProfile = () => {
 
       alert("Profile updated successfully");
     } catch (err) {
+      console.log(err);
+      alert(err.response?.data?.message || "Something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  //update password
+  const handlePasswordUpdate = async (e) => {
+    e.preventDefault();
+
+    try {
+      setLoading(true);
+
+      const res = await updatePassword({
+        password,
+        newPassword,
+      });
+
+      dispatch(setUser(res.data));
+
+      alert("Password updated successfully");
+    } catch (error) {
       console.log(err);
       alert(err.response?.data?.message || "Something went wrong");
     } finally {
@@ -142,6 +169,48 @@ const EditProfile = () => {
               <input
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
+                className="w-full border rounded-lg px-4 py-3"
+              />
+            </div>
+          </div>
+
+          <button
+            disabled={loading}
+            className="mt-6 flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-lg"
+          >
+            <Save size={18} />
+            Save Changes
+          </button>
+        </form>
+
+        {/* password Update */}
+        <form
+          onSubmit={handlePasswordUpdate}
+          className="shadow-lg rounded-xl p-6 mb-8"
+        >
+          <h2 className="text-xl font-semibold mb-5">Password Change</h2>
+
+          <div className="flex  justify-between w-full gap-8">
+            <div className="w-[50%]">
+              <label className="block text-gray-500 mb-2 font-medium">
+                Old Password
+              </label>
+
+              <input
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full border rounded-lg px-4 py-3"
+              />
+            </div>
+
+            <div className="w-[50%]">
+              <label className="block mb-2 font-medium text-gray-500">
+                New Password
+              </label>
+
+              <input
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
                 className="w-full border rounded-lg px-4 py-3"
               />
             </div>
