@@ -1,5 +1,13 @@
 import { NavLink } from "react-router-dom";
-import { House, Heart, ListVideo, User, MessageCircle, Tv } from "lucide-react";
+import {
+  House,
+  Heart,
+  ListVideo,
+  User,
+  MessageCircle,
+  Tv,
+  Clapperboard,
+} from "lucide-react";
 import { useSelector } from "react-redux";
 
 const Sidebar = () => {
@@ -40,6 +48,11 @@ const Sidebar = () => {
       >
         <Tv size={22} />
         My Channel
+      </NavLink>
+
+      <NavLink to="/my-videos" className={navLinkClass}>
+        <Clapperboard size={22} />
+        My Videos
       </NavLink>
 
       <NavLink to="/profile" className={navLinkClass}>

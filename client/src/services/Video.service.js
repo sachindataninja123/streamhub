@@ -36,3 +36,13 @@ export const getVideoById = async (videoId) => {
     console.log("Single Video error :", error);
   }
 };
+
+export const deleteVideos = async (videoId) => {
+  try {
+    const res = await api.delete(`/videos/delete/${videoId}`);
+    return res;
+  } catch (error) {
+    console.log("Delete video error:", error);
+    throw error;
+  }
+};
