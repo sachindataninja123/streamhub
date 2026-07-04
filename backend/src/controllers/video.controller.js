@@ -168,8 +168,29 @@ const getAllVideosController = asyncHandler(async (req, res) => {
     if (!mongoose.Types.ObjectId.isValid(userId)) {
       throw new ApiError(400, "Invalid user ID");
     }
+
+    const match = {
+      owner: new mongoose.Types.ObjectId(userId),
+    };
+
+    // If someone is viewing another user's channel,
+
+    // show only published videos.
+
+    if (!req.user || req.user._id.toString() !== userId) {
+      match.isPublished = true;
+    }
+
     pipeline.push({
-      $match: { owner: new mongoose.Types.ObjectId(userId) },
+      $match: match,
+    });
+  } else {
+    // Home page -> only published videos
+
+    pipeline.push({
+      $match: {
+        isPublished: true,
+      },
     });
   }
 
@@ -374,18 +395,18 @@ const togglePublishStatus = asyncHandler(async (req, res) => {
     throw new ApiError(400, "Invalid video ID");
   }
 
-  // 2. find video
+  // find video
   const video = await Video.findById(videoId);
   if (!video) {
     throw new ApiError(404, "Video not found!");
   }
 
-  // 3. owner check
+  // owner check
   if (video.owner.toString() !== req.user._id.toString()) {
     throw new ApiError(403, "You are not allowed to change publish status");
   }
 
-  // 4. toggle
+  // toggle
   const updatedVideo = await Video.findByIdAndUpdate(
     videoId,
     { $set: { isPublished: !video.isPublished } },

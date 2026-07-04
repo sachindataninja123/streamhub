@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import MyVideoCard from "../components/MyVideoCard";
-import { deleteVideos, getAllVideos } from "../services/Video.service";
+import {
+  deleteVideos,
+  getAllVideos,
+  togglePublishStatus,
+} from "../services/Video.service";
 
 const MyVideos = () => {
   const { user } = useSelector((state) => state.auth);
@@ -53,7 +57,21 @@ const MyVideos = () => {
     }
   };
 
-  
+  const handleTogglePublish = async (videoId) => {
+    try {
+      const res = await togglePublishStatus(videoId);
+
+      const isPublished = res.data.data.isPublished;
+
+      setVideos((prev) =>
+        prev.map((video) =>
+          video._id === videoId ? { ...video, isPublished } : video,
+        ),
+      );
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   if (loading) {
     return (
@@ -82,6 +100,7 @@ const MyVideos = () => {
               key={video._id}
               video={video}
               onDelete={openDeleteModal}
+              onTogglePublish={handleTogglePublish}
             />
           ))}
         </div>

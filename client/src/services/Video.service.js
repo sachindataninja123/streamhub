@@ -70,3 +70,14 @@ export const updateVideoThumbnail = async (videoId, formData) => {
     console.log("video Thumbnail update error: ", error);
   }
 };
+
+export const togglePublishStatus = async (videoId) => {
+  try {
+    const res = await api.patch(`videos/toggle/publish/${videoId}`);
+
+    return res;
+  } catch (error) {
+    console.log("Video publish error: ", error);
+    throw error
+  }
+};
