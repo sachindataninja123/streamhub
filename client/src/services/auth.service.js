@@ -76,3 +76,13 @@ export const logoutUser = async () => {
     console.log("Logout error: ", error);
   }
 };
+
+export const getUserChannel = async (username) => {
+  try {
+    const res = await api.get(`/users/channel/${username}`);
+
+    return res;
+  } catch (error) {
+    console.log("Get myChannel error :", error);
+  }
+};

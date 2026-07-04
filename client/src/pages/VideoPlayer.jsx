@@ -5,14 +5,15 @@ import { useDispatch, useSelector } from "react-redux";
 import { getVideoById } from "../services/Video.service";
 import { setCurrentVideo } from "../store/slices/videoSlice";
 import SuggestedVideoCard from "../components/SuggestedVideoCard";
+import { Link } from "react-router-dom";
 
 const VideoPlayer = () => {
   const { videoId } = useParams();
   const dispatch = useDispatch();
   const { currentVideo, videos } = useSelector((state) => state.video);
 
-  console.log(videos)
-  
+  console.log(videos);
+
   const [showFullDesc, setShowFullDesc] = useState(false);
 
   useEffect(() => {
@@ -62,15 +63,19 @@ const VideoPlayer = () => {
           {/* Owner row */}
           <div className="flex flex-wrap justify-between items-center mt-4 pb-4 border-b border-gray-200 gap-3">
             <div className="flex items-center gap-3">
-              <img
-                src={currentVideo.owner?.avatar?.url}
-                alt={currentVideo.owner?.username}
-                className="w-10 h-10 rounded-full object-cover shrink-0"
-              />
+              <Link to={`/channel/${currentVideo.owner.username}`}>
+                <img
+                  src={currentVideo.owner?.avatar?.url}
+                  alt={currentVideo.owner?.username}
+                  className="w-10 h-10 rounded-full object-cover shrink-0"
+                />
+              </Link>
               <div>
-                <p className="font-semibold text-sm">
-                  {currentVideo.owner?.username}
-                </p>
+                <Link to={`/channel/${currentVideo.owner.username}`}>
+                  <p className="font-semibold text-sm">
+                    {currentVideo.owner?.username}
+                  </p>
+                </Link>
                 <p className="text-xs text-gray-500">
                   {currentVideo.subscribersCount ?? 0} subscribers
                 </p>

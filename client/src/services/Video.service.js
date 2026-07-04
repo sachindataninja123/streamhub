@@ -14,12 +14,16 @@ export const uploadVideos = async (formData) => {
   }
 };
 
-export const getAllVideos = async () => {
+export const getAllVideos = async (params = {}) => {
   try {
-    const res = await api.get("/videos");
+    const res = await api.get("/videos", {
+      params,
+    });
+
     return res;
   } catch (error) {
-    console.log("Video fetch error: ", error);
+    console.log("Video fetch error:", error);
+    throw error;
   }
 };
 

@@ -48,7 +48,7 @@ const Profile = () => {
   return (
     <div className="min-h-screen bg-zinc-100 ">
       {/* Cover Image */}
-      <div className="relative h-70 w-full bg-zinc-900">
+      <div className="relative h-70 w-full">
         <img
           src={
             user.coverImage?.url ||
@@ -58,7 +58,6 @@ const Profile = () => {
           className="w-full h-full object-cover"
         />
 
-        <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
       </div>
 
       {/* Main Content */}

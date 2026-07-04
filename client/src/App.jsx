@@ -12,6 +12,7 @@ import Layout from "./components/Layout";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import EditProfile from "./pages/EditProfile";
+import MyChannel from "./pages/MyChannel";
 
 const App = () => {
   return (
@@ -35,6 +36,7 @@ const App = () => {
           <Route path="/tweets" element={<Tweets />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/watch/:videoId" element={<VideoPlayer />} />
+          <Route path="/channel/:username" element={<MyChannel />} />
         </Route>
       </Route>
     </Routes>

@@ -15,8 +15,6 @@ const Home = () => {
 
   const videoState = useSelector((state) => state.video);
 
-  console.log(videoState)
-
   useEffect(() => {
     fetchVideos();
   }, []);
@@ -29,7 +27,6 @@ const Home = () => {
 
       dispatch(setVideos(res.data.data.docs));
 
-      console.log(res.data.docs)
     } catch (error) {
       dispatch(
         setError(error.response?.data?.message || "Failed to fetch Videos"),
