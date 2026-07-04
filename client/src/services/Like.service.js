@@ -1,0 +1,22 @@
+import api from "./api";
+
+export const toggleVideoLike = async (videoId) => {
+  try {
+    const res = await api.post(`/likes/video/${videoId}`);
+
+    return res.data;
+  } catch (error) {
+    console.log("Toggle video like error:", error);
+    throw error;
+  }
+};
+
+export const getLikedVideos = async () => {
+  try {
+    const res = await api.get("/likes/videos");
+    return res.data;
+  } catch (error) {
+    console.log("get liked Video error: ", error);
+    throw error;
+  }
+};

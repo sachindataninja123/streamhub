@@ -15,7 +15,6 @@ const History = () => {
     try {
       const res = await getWatchHistory();
 
-      console.log(res.data)
       setHistory(res.data);
     } catch (error) {
       console.log(error);
@@ -34,7 +33,7 @@ const History = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-8">
-      <h1 className="text-3xl font-bold mb-8">Watch History</h1>
+      <h1 className="text-2xl font-bold mb-8">Watch History</h1>
 
       {history.length === 0 ? (
         <div className="text-center text-gray-500 py-20">

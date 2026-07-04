@@ -1,18 +1,17 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { ThumbsUp, Share2, Bell } from "lucide-react";
+import { ThumbsUp, Share2, Bell, Heart } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { getVideoById } from "../services/Video.service";
 import { setCurrentVideo } from "../store/slices/videoSlice";
 import SuggestedVideoCard from "../components/SuggestedVideoCard";
 import { Link } from "react-router-dom";
+import { toggleVideoLike } from "../services/Like.service";
 
 const VideoPlayer = () => {
   const { videoId } = useParams();
   const dispatch = useDispatch();
   const { currentVideo, videos } = useSelector((state) => state.video);
-
-  console.log(videos);
 
   const [showFullDesc, setShowFullDesc] = useState(false);
 
@@ -37,6 +36,24 @@ const VideoPlayer = () => {
       </div>
     );
   }
+
+  const handleLike = async () => {
+    try {
+      await toggleVideoLike(currentVideo._id);
+
+      dispatch(
+        setCurrentVideo({
+          ...currentVideo,
+          isLiked: !currentVideo.isLiked,
+          likesCount: currentVideo.isLiked
+            ? currentVideo.likesCount - 1
+            : currentVideo.likesCount + 1,
+        }),
+      );
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   const suggestedVideos = videos.filter((v) => v._id !== currentVideo._id);
 
@@ -83,9 +100,20 @@ const VideoPlayer = () => {
             </div>
 
             <div className="flex items-center gap-2">
-              <button className="flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 transition-colors px-4 py-2 rounded-full text-sm font-medium">
-                <ThumbsUp size={16} />
-                {currentVideo.likesCount ?? 0}
+              <button
+                onClick={handleLike}
+                className={`flex items-center gap-2 px-5 py-2 rounded-full transition ${
+                  currentVideo.isLiked
+                    ? "bg-red-100 text-red-600"
+                    : "bg-gray-100 hover:bg-gray-200"
+                }`}
+              >
+                <Heart
+                  size={20}
+                  fill={currentVideo.isLiked ? "currentColor" : "none"}
+                />
+
+                {currentVideo.likesCount}
               </button>
               <button className="flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 transition-colors px-4 py-2 rounded-full text-sm font-medium">
                 <Share2 size={16} />
