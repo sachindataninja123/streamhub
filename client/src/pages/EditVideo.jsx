@@ -28,7 +28,7 @@ const EditVideo = () => {
     try {
       const res = await getVideoById(videoId);
 
-      const video = res.data.data.video;
+      const video = res.data.video;
 
       setTitle(video.title);
       setDescription(video.description);
