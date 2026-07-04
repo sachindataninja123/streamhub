@@ -46,3 +46,27 @@ export const deleteVideos = async (videoId) => {
     throw error;
   }
 };
+
+export const updateVideoDetails = async (videoId, data) => {
+  try {
+    const res = await api.patch(`/videos/update/${videoId}`, data);
+
+    return res.data;
+  } catch (error) {
+    console.log("Video update error:", error);
+  }
+};
+
+export const updateVideoThumbnail = async (videoId, formData) => {
+  try {
+    const res = await api.patch(`/videos/thumbnail/${videoId}`, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+
+    return res.data;
+  } catch (error) {
+    console.log("video Thumbnail update error: ", error);
+  }
+};
