@@ -13,7 +13,6 @@ const Layout = () => {
     const fetchUser = async () => {
       try {
         const res = await getCurrentUser();
-        console.log(res);
 
         dispatch(setUser(res.data));
       } catch (err) {

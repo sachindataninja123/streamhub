@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { Upload, Image, Video } from "lucide-react";
+import { useDispatch } from "react-redux";
+import { addVideo, setUploading } from "../store/slices/videoSlice";
+import { uploadVideos } from "../services/Video.service";
 
 const UploadVideo = () => {
   const [title, setTitle] = useState("");
@@ -10,6 +13,8 @@ const UploadVideo = () => {
 
   const [videoPreview, setVideoPreview] = useState("");
   const [thumbnailPreview, setThumbnailPreview] = useState("");
+
+  const disPatch = useDispatch();
 
   const handleVideoChange = (e) => {
     const file = e.target.files[0];
@@ -32,6 +37,10 @@ const UploadVideo = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (!title || !description || !videoFile || !thumbnail) {
+      return alert("All fields are required.");
+    }
+
     const formData = new FormData();
 
     formData.append("title", title);
@@ -39,128 +48,143 @@ const UploadVideo = () => {
     formData.append("videoFile", videoFile);
     formData.append("thumbnail", thumbnail);
 
-    console.log([...formData.entries()]);
+    try {
+      disPatch(setUploading(true));
 
-    // await uploadVideo(formData)
+      const res = await uploadVideos(formData);
+
+      disPatch(addVideo(res.data.data));
+
+      // toast.success("Video uploaded successfully");
+    } catch (error) {
+      console.error("error in uploading video: ", error);
+      // toast.error(error.response?.data?.message || "Upload failed");
+    } finally {
+      disPatch(setUploading(false));
+    }
   };
 
   return (
     <>
       <div className="m-7">
-        <h1 className="text-2xl font-semibold text-gray-800">Upload a New Video</h1>
+        <h1 className="text-2xl font-semibold text-gray-800">
+          Upload a New Video
+        </h1>
 
         <p className="text-gray-500 mt-2">
           Share your content with the StreamHub community.
         </p>
       </div>
-      <div className="flex items-center justify-between gap-6 text-white px-6 py-4">
-        <div className="space-y-8 w-[50%]">
-          {/* Video Upload */}
+      <form onSubmit={handleSubmit}>
+        <div className="flex items-center justify-between gap-6 text-white px-6 py-4">
+          <div className="space-y-8 w-[50%]">
+            {/* Video Upload */}
 
-          <label className="block">
-            <input
-              type="file"
-              accept="video/*"
-              className="hidden"
-              onChange={handleVideoChange}
-            />
+            <label className="block">
+              <input
+                type="file"
+                accept="video/*"
+                className="hidden"
+                onChange={handleVideoChange}
+              />
 
-            <div className="border-2 border-dashed border-gray-300 rounded-2xl bg-white hover:border-blue-500 hover:bg-blue-50 transition cursor-pointer p-10">
-              {videoPreview ? (
-                <video
-                  controls
-                  src={videoPreview}
-                  className="rounded-xl w-full"
-                />
-              ) : (
-                <div className="flex flex-col items-center gap-4">
-                  <div className="bg-blue-100 p-5 rounded-full">
-                    <Video size={40} className="text-blue-600" />
+              <div className="border-2 border-dashed border-gray-300 rounded-2xl bg-white hover:border-blue-500 hover:bg-blue-50 transition cursor-pointer p-10">
+                {videoPreview ? (
+                  <video
+                    controls
+                    src={videoPreview}
+                    className="rounded-xl w-full"
+                  />
+                ) : (
+                  <div className="flex flex-col items-center gap-4">
+                    <div className="bg-blue-100 p-5 rounded-full">
+                      <Video size={40} className="text-blue-600" />
+                    </div>
+
+                    <h2 className="text-xl font-semibold text-gray-700">
+                      Upload Video
+                    </h2>
+
+                    <p className="text-gray-500 text-center">
+                      Drag & Drop your video here
+                      <br />
+                      or click to browse
+                    </p>
                   </div>
+                )}
+              </div>
+            </label>
 
-                  <h2 className="text-xl font-semibold text-gray-700">
-                    Upload Video
-                  </h2>
+            {/* Thumbnail Upload */}
 
-                  <p className="text-gray-500 text-center">
-                    Drag & Drop your video here
-                    <br />
-                    or click to browse
-                  </p>
-                </div>
-              )}
-            </div>
-          </label>
+            <label className="block">
+              <input
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={handleThumbnailChange}
+              />
 
-          {/* Thumbnail Upload */}
+              <div className="border-2 border-dashed border-gray-300 rounded-2xl bg-white hover:border-blue-500 hover:bg-blue-50 transition cursor-pointer p-10">
+                {thumbnailPreview ? (
+                  <img
+                    src={thumbnailPreview}
+                    className="rounded-xl w-full h-64 object-cover"
+                    alt=""
+                  />
+                ) : (
+                  <div className="flex flex-col items-center gap-4">
+                    <div className="bg-green-100 p-5 rounded-full">
+                      <Image size={40} className="text-green-600" />
+                    </div>
 
-          <label className="block">
-            <input
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={handleThumbnailChange}
-            />
+                    <h2 className="text-xl font-semibold text-gray-700">
+                      Upload Thumbnail
+                    </h2>
 
-            <div className="border-2 border-dashed border-gray-300 rounded-2xl bg-white hover:border-blue-500 hover:bg-blue-50 transition cursor-pointer p-10">
-              {thumbnailPreview ? (
-                <img
-                  src={thumbnailPreview}
-                  className="rounded-xl w-full h-64 object-cover"
-                  alt=""
-                />
-              ) : (
-                <div className="flex flex-col items-center gap-4">
-                  <div className="bg-green-100 p-5 rounded-full">
-                    <Image size={40} className="text-green-600" />
+                    <p className="text-gray-500">Click to choose thumbnail</p>
                   </div>
-
-                  <h2 className="text-xl font-semibold text-gray-700">
-                    Upload Thumbnail
-                  </h2>
-
-                  <p className="text-gray-500">Click to choose thumbnail</p>
-                </div>
-              )}
-            </div>
-          </label>
-        </div>
-
-        <div className="bg-white w-[50%] shadow-lg rounded-2xl p-8 border border-gray-200 space-y-6">
-          <h2 className="text-2xl font-bold text-gray-800">Video Details</h2>
-
-          <div>
-            <label className="font-medium text-gray-700">Title</label>
-
-            <input
-              type="text"
-              placeholder="Enter your video title..."
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="mt-2 w-full rounded-xl border border-gray-300 p-3 focus:ring-2 focus:ring-blue-500 outline-none"
-            />
+                )}
+              </div>
+            </label>
           </div>
 
-          <div>
-            <label className="font-medium text-gray-700">Description</label>
+          <div className="bg-white w-[50%] shadow-lg rounded-2xl p-8 border border-gray-200 space-y-6">
+            <h2 className="text-2xl font-bold text-gray-800">Video Details</h2>
 
-            <textarea
-              rows={8}
-              placeholder="Describe your video..."
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              className="mt-2 w-full rounded-xl border border-gray-300 p-3 resize-none focus:ring-2 focus:ring-blue-500 outline-none"
-            />
+            <div>
+              <label className="font-medium text-gray-700">Title</label>
+
+              <input
+                type="text"
+                placeholder="Enter your video title..."
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className="mt-2 w-full rounded-xl border border-gray-300 p-3 focus:ring-2 focus:ring-blue-500 outline-none text-black"
+              />
+            </div>
+
+            <div>
+              <label className="font-medium text-gray-700">Description</label>
+
+              <textarea
+                rows={8}
+                placeholder="Describe your video..."
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                className="mt-2 w-full rounded-xl border border-gray-300 p-3 resize-none focus:ring-2 focus:ring-blue-500 outline-none text-black"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold transition"
+            >
+              Upload Video
+            </button>
           </div>
-
-          <button
-            type="submit"
-            className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold transition"
-          >
-            Upload Video
-          </button>
         </div>
-      </div>
+      </form>
     </>
   );
 };

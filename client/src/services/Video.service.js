@@ -1,12 +1,11 @@
-import axios from "axios";
+import api from "./api";
 
-export const uploadVideo = async (formData) => {
+export const uploadVideos = async (formData) => {
   try {
-    const res = await axios.post("/videos/upload", formData, {
+    const res = await api.post("/videos/upload", formData, {
       headers: {
         "Content-Type": "multipart/form-data",
       },
-      withCredentials: true,
     });
   } catch (error) {
     console.log("Video Upload Error: ", error);
