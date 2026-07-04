@@ -1,9 +1,160 @@
-import React from 'react'
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import { ThumbsUp, Share2, Bell } from "lucide-react";
+import { useDispatch, useSelector } from "react-redux";
+import VideoCard from "../components/VideoCard";
+import { getVideoById } from "../services/Video.service";
+import { setCurrentVideo } from "../store/slices/videoSlice";
 
 const VideoPlayer = () => {
-  return (
-    <div>VideoPlayer</div>
-  )
-}
+  const { videoId } = useParams();
+  const dispatch = useDispatch();
+  const { currentVideo, videos } = useSelector((state) => state.video);
+  const [showFullDesc, setShowFullDesc] = useState(false);
 
-export default VideoPlayer
+  useEffect(() => {
+    const fetchVideo = async () => {
+      const res = await getVideoById(videoId);
+      dispatch(setCurrentVideo(res.data.video));
+    };
+    fetchVideo();
+
+    // clear video on unmount
+    return () => dispatch(setCurrentVideo(null));
+  }, [videoId]);
+
+  if (!currentVideo) {
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <div className="flex flex-col items-center gap-3">
+          <div className="w-10 h-10 border-4 border-gray-200 border-t-black rounded-full animate-spin" />
+          <p className="text-gray-500 text-sm">Loading video...</p>
+        </div>
+      </div>
+    );
+  }
+
+  const suggestedVideos = videos.filter((v) => v._id !== currentVideo._id);
+
+  return (
+    <div className="px-4 md:px-6 py-6 max-w-screen-2xl mx-auto">
+      <div className="flex flex-col xl:flex-row gap-6">
+        {/* ── Left column ── */}
+        <div className="flex-1 min-w-0">
+          {/* Video player */}
+          <div className="w-full rounded-xl overflow-hidden bg-black aspect-video">
+            <video
+              controls
+              autoPlay
+              className="w-full h-full"
+              src={currentVideo.videoFile?.url}
+            />
+          </div>
+
+          {/* Title */}
+          <h1 className="text-xl font-semibold mt-4 leading-snug">
+            {currentVideo.title}
+          </h1>
+
+          {/* Owner row */}
+          <div className="flex flex-wrap justify-between items-center mt-4 pb-4 border-b border-gray-200 gap-3">
+            <div className="flex items-center gap-3">
+              <img
+                src={currentVideo.owner?.avatar?.url}
+                alt={currentVideo.owner?.username}
+                className="w-10 h-10 rounded-full object-cover shrink-0"
+              />
+              <div>
+                <p className="font-semibold text-sm">
+                  {currentVideo.owner?.username}
+                </p>
+                <p className="text-xs text-gray-500">
+                  {currentVideo.subscribersCount ?? 0} subscribers
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button className="flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 transition-colors px-4 py-2 rounded-full text-sm font-medium">
+                <ThumbsUp size={16} />
+                {currentVideo.likesCount ?? 0}
+              </button>
+              <button className="flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 transition-colors px-4 py-2 rounded-full text-sm font-medium">
+                <Share2 size={16} />
+                Share
+              </button>
+              <button className="flex items-center gap-1.5 bg-black text-white hover:bg-gray-800 transition-colors px-4 py-2 rounded-full text-sm font-medium">
+                <Bell size={16} />
+                Subscribe
+              </button>
+            </div>
+          </div>
+
+          {/* Description box */}
+          <div className="mt-4 bg-gray-100 rounded-xl p-4">
+            <div className="flex gap-4 text-sm font-medium mb-2">
+              <span>{currentVideo.views?.toLocaleString()} views</span>
+              <span>
+                {new Date(currentVideo.createdAt).toLocaleDateString("en-US", {
+                  year: "numeric",
+                  month: "short",
+                  day: "numeric",
+                })}
+              </span>
+            </div>
+            <p
+              className={`text-sm text-gray-700 whitespace-pre-wrap leading-relaxed ${
+                !showFullDesc ? "line-clamp-3" : ""
+              }`}
+            >
+              {currentVideo.description}
+            </p>
+            <button
+              onClick={() => setShowFullDesc(!showFullDesc)}
+              className="text-sm font-semibold mt-2 hover:underline"
+            >
+              {showFullDesc ? "Show less" : "Show more"}
+            </button>
+          </div>
+
+          {/* Comments */}
+          <div className="mt-8">
+            <h2 className="text-lg font-semibold mb-4">
+              {currentVideo.commentsCount ?? 0} Comments
+            </h2>
+
+            {/* Comment input */}
+            <div className="flex gap-3 mb-6">
+              <div className="w-9 h-9 rounded-full bg-gray-200 shrink-0" />
+              <input
+                type="text"
+                placeholder="Add a comment..."
+                className="flex-1 border-b border-gray-300 focus:border-black outline-none bg-transparent text-sm pb-1 transition-colors"
+              />
+            </div>
+
+            <p className="text-gray-400 text-sm">
+              Comments feature coming soon...
+            </p>
+          </div>
+        </div>
+
+        {/* ── Right column ── */}
+        <div className="xl:w-90 shrink-0">
+          <h2 className="text-base font-semibold mb-4">Suggested videos</h2>
+          {suggestedVideos.length === 0 ? (
+            <p className="text-sm text-gray-400">No suggestions available</p>
+          ) : (
+            <div className="flex flex-col gap-3">
+              {suggestedVideos.map((video) => (
+                <VideoCard key={video._id} video={video} horizontal />
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default VideoPlayer;

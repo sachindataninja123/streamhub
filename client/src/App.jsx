@@ -34,6 +34,7 @@ const App = () => {
           <Route path="/playlist" element={<Playlist />} />
           <Route path="/tweets" element={<Tweets />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/watch/:videoId" element={<VideoPlayer />} />
         </Route>
       </Route>
     </Routes>
