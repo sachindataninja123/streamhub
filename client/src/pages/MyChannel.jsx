@@ -51,7 +51,7 @@ const MyChannel = () => {
     <div className="max-w-7xl mx-auto pb-10">
       {/* Cover */}
 
-      <div className="h-72 rounded-2xl overflow-hidden bg-gray-200">
+      <div className="h-72 rounded overflow-hidden bg-gray-200">
         <img
           src={
             channel.coverImage?.url ||

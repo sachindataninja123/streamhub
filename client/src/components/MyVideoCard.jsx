@@ -1,7 +1,7 @@
 import { Pencil, Trash2, Eye, Heart } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
-const MyVideoCard = ({ video }) => {
+const MyVideoCard = ({ video, onDelete }) => {
   const navigate = useNavigate();
 
   return (
@@ -51,7 +51,10 @@ const MyVideoCard = ({ video }) => {
               Edit
             </button>
 
-            <button className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg">
+            <button
+              onClick={() => onDelete(video)}
+              className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg"
+            >
               <Trash2 size={18} />
               Delete
             </button>

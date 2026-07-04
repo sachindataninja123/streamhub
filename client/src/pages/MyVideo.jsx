@@ -1,13 +1,21 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import MyVideoCard from "../components/MyVideoCard";
-import { getAllVideos } from "../services/Video.service";
+import { deleteVideos, getAllVideos } from "../services/Video.service";
 
 const MyVideos = () => {
   const { user } = useSelector((state) => state.auth);
 
   const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [selectedVideo, setSelectedVideo] = useState(null);
+
+  const openDeleteModal = (video) => {
+    setSelectedVideo(video);
+    setShowDeleteModal(true);
+  };
 
   useEffect(() => {
     fetchMyVideos();
@@ -27,6 +35,24 @@ const MyVideos = () => {
     }
   };
 
+  const handleDelete = async () => {
+    try {
+      await deleteVideos(selectedVideo._id);
+
+      setVideos((prev) =>
+        prev.filter((video) => video._id !== selectedVideo._id),
+      );
+
+      setShowDeleteModal(false);
+      setSelectedVideo(null);
+
+      alert("Video deleted successfully!");
+    } catch (error) {
+      console.log("video delete Error :", error);
+      alert("Failed to delete video.");
+    }
+  };
+
   if (loading) {
     return (
       <div className="flex justify-center items-center h-[70vh]">
@@ -40,9 +66,7 @@ const MyVideos = () => {
       <div className="mb-8">
         <h1 className="text-3xl font-bold">My Videos</h1>
 
-        <p className="text-gray-500 mt-2">
-          Manage your uploaded videos.
-        </p>
+        <p className="text-gray-500 mt-2">Manage your uploaded videos.</p>
       </div>
 
       {videos.length === 0 ? (
@@ -55,9 +79,49 @@ const MyVideos = () => {
             <MyVideoCard
               key={video._id}
               video={video}
-              setVideos={setVideos}
+              onDelete={openDeleteModal}
             />
           ))}
+        </div>
+      )}
+
+      {showDeleteModal && (
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+          <div className="bg-white rounded-2xl shadow-xl w-105 p-6">
+            <h2 className="text-2xl font-bold text-gray-800">Delete Video</h2>
+
+            <p className="text-gray-500 mt-3">
+              Are you sure you want to delete
+              <span className="font-semibold text-black">
+                {" "}
+                "{selectedVideo?.title}"
+              </span>
+              ?
+            </p>
+
+            <p className="text-red-500 mt-2 text-sm">
+              This action cannot be undone.
+            </p>
+
+            <div className="flex justify-end gap-4 mt-8">
+              <button
+                onClick={() => {
+                  setShowDeleteModal(false);
+                  setSelectedVideo(null);
+                }}
+                className="px-5 py-2 rounded-lg border border-gray-300 hover:bg-gray-100"
+              >
+                Cancel
+              </button>
+
+              <button
+                onClick={handleDelete}
+                className="px-5 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>
