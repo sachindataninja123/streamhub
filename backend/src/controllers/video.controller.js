@@ -9,6 +9,7 @@ import {
 import mongoose from "mongoose";
 import Comment from "../models/comment.model.js";
 import Like from "../models/like.model.js";
+import { User } from "../models/user.model.js";
 
 const uploadVideoController = asyncHandler(async (req, res) => {
   const { title, description } = req.body;
@@ -138,8 +139,28 @@ const getVideoByIdController = asyncHandler(async (req, res) => {
     throw new ApiError(404, "Video not found!");
   }
 
-  // increment views
-  await Video.findByIdAndUpdate(videoId, { $inc: { views: 1 } });
+  // Increment views
+  await Video.findByIdAndUpdate(videoId, {
+    $inc: { views: 1 },
+  });
+
+  //add watchHistory(if users loggedin)
+  if (req.user?._id) {
+    await User.findByIdAndUpdate(req.user._id, {
+      $pull: {
+        watchHistory: videoId,
+      },
+    });
+
+    await User.findByIdAndUpdate(req.user._id, {
+      $push: {
+        watchHistory: {
+          $each: [videoId],
+          $position: 0,
+        },
+      },
+    });
+  }
 
   return res
     .status(200)

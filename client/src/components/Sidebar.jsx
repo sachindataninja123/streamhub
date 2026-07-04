@@ -7,6 +7,7 @@ import {
   MessageCircle,
   Tv,
   Clapperboard,
+  History
 } from "lucide-react";
 import { useSelector } from "react-redux";
 
@@ -40,6 +41,11 @@ const Sidebar = () => {
       <NavLink to="/tweets" className={navLinkClass}>
         <MessageCircle size={22} />
         Tweets
+      </NavLink>
+
+      <NavLink to="/history" className={navLinkClass}>
+        <History size={22} />
+        History
       </NavLink>
 
       <NavLink

@@ -15,6 +15,7 @@ import EditProfile from "./pages/EditProfile";
 import MyChannel from "./pages/MyChannel";
 import MyVideos from "./pages/MyVideo";
 import EditVideo from "./pages/EditVideo";
+import History from "./pages/History";
 
 const App = () => {
   return (
@@ -41,6 +42,7 @@ const App = () => {
           <Route path="/channel/:username" element={<MyChannel />} />
           <Route path="/my-videos" element={<MyVideos />} />
           <Route path="/videos/:videoId/edit" element={<EditVideo />} />
+          <Route path="/history" element={<History />} />
         </Route>
       </Route>
     </Routes>
