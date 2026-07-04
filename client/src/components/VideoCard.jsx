@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 const VideoCard = ({ video }) => {
+
   const timeAgo = (date) => {
     const now = new Date();
     const created = new Date(date);

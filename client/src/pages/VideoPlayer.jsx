@@ -2,14 +2,17 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { ThumbsUp, Share2, Bell } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
-import VideoCard from "../components/VideoCard";
 import { getVideoById } from "../services/Video.service";
 import { setCurrentVideo } from "../store/slices/videoSlice";
+import SuggestedVideoCard from "../components/SuggestedVideoCard";
 
 const VideoPlayer = () => {
   const { videoId } = useParams();
   const dispatch = useDispatch();
   const { currentVideo, videos } = useSelector((state) => state.video);
+
+  console.log(videos)
+  
   const [showFullDesc, setShowFullDesc] = useState(false);
 
   useEffect(() => {
@@ -147,7 +150,7 @@ const VideoPlayer = () => {
           ) : (
             <div className="flex flex-col gap-3">
               {suggestedVideos.map((video) => (
-                <VideoCard key={video._id} video={video} horizontal />
+                <SuggestedVideoCard key={video._id} video={video} horizontal />
               ))}
             </div>
           )}

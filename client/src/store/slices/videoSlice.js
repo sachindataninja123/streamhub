@@ -4,7 +4,7 @@ const initialState = {
   videos: [],
   currentVideo: null,
 
-  loading: false,
+  isLoading: false,
   uploading: false,
   updating: false,
   deleting: false,
@@ -72,7 +72,7 @@ const videoSlice = createSlice({
     // ==========================
 
     setLoading: (state, action) => {
-      state.loading = action.payload;
+      state.isLoading = action.payload;
     },
 
     setUploading: (state, action) => {

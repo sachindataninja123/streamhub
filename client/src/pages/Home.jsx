@@ -4,14 +4,18 @@ import Category from "../components/Category";
 import VideoCard from "../components/VideoCard";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
-import { setLoading } from "../store/slices/authSlice";
+
 import { getAllVideos } from "../services/Video.service";
-import { setError, setVideos } from "../store/slices/videoSlice";
+import { setLoading, setError, setVideos } from "../store/slices/videoSlice";
 
 const Home = () => {
   const dispatch = useDispatch();
 
-  const { videos, loading } = useSelector((state) => state.video);
+  const { videos, isLoading } = useSelector((state) => state.video);
+
+  const videoState = useSelector((state) => state.video);
+
+  console.log(videoState)
 
   useEffect(() => {
     fetchVideos();
@@ -23,7 +27,9 @@ const Home = () => {
 
       const res = await getAllVideos();
 
-      dispatch(setVideos(res.data.docs));
+      dispatch(setVideos(res.data.data.docs));
+
+      console.log(res.data.docs)
     } catch (error) {
       dispatch(
         setError(error.response?.data?.message || "Failed to fetch Videos"),
@@ -33,7 +39,7 @@ const Home = () => {
     }
   };
 
-  if (loading) {
+  if (isLoading) {
     return (
       <div className="flex justify-center items-center h-[70vh]">
         <p className="text-lg">Loading videos...</p>
@@ -53,7 +59,7 @@ const Home = () => {
                           lg:grid-cols-3
                           xl:grid-cols-4"
         >
-          {!loading && videos.length === 0 ? (
+          {!isLoading && videos.length === 0 ? (
             <div className="col-span-full text-center py-20 text-gray-500">
               No videos uploaded yet.
             </div>
