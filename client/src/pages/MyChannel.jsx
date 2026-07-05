@@ -6,6 +6,7 @@ import { getAllVideos } from "../services/Video.service";
 import { getUserChannel } from "../services/auth.service";
 import { useParams } from "react-router-dom";
 import { Bell } from "lucide-react";
+import { toggleSubscription } from "../services/subscription.service";
 
 const MyChannel = () => {
   const { user } = useSelector((state) => state.auth);
@@ -13,6 +14,20 @@ const MyChannel = () => {
   const [channel, setChannel] = useState(null);
   const [channelVideos, setChannelVideos] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  const handleSubscribe = async () => {
+    try {
+      const res = await toggleSubscription(channel._id);
+
+      setChannel((prev) => ({
+        ...prev,
+        isSubscribed: res.data.isSubscribed,
+        subscribersCount: res.data.subscribersCount,
+      }));
+    } catch (error) {
+      console.log("Subscribe error:", error);
+    }
+  };
 
   const isOwnChannel = user?._id === channel?._id;
 
@@ -97,6 +112,7 @@ const MyChannel = () => {
 
           {!isOwnChannel && (
             <button
+              onClick={handleSubscribe}
               className={`px-5 py-2 rounded-full font-medium transition flex items-center justify-center gap-1 cursor-pointer ${
                 channel.isSubscribed
                   ? "bg-gray-300 text-black hover:bg-gray-200"
