@@ -6,36 +6,23 @@ import { getAllVideos } from "../services/Video.service";
 import { getUserChannel } from "../services/auth.service";
 import { useParams } from "react-router-dom";
 import { Bell } from "lucide-react";
-import { toggleSubscription } from "../services/subscription.service";
+import {
+  toGetSubscribers,
+  toggleSubscription,
+} from "../services/subscription.service";
+import SubscribersModal from "../components/SubscribersModal";
 
 const MyChannel = () => {
   const { user } = useSelector((state) => state.auth);
+  const { username } = useParams();
 
   const [channel, setChannel] = useState(null);
   const [channelVideos, setChannelVideos] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const handleSubscribe = async () => {
-    try {
-      const res = await toggleSubscription(channel._id);
-
-      setChannel((prev) => ({
-        ...prev,
-        isSubscribed: res.data.isSubscribed,
-        subscribersCount: res.data.subscribersCount,
-      }));
-    } catch (error) {
-      console.log("Subscribe error:", error);
-    }
-  };
-
-  const isOwnChannel = user?._id === channel?._id;
-
-  const { username } = useParams();
-
   useEffect(() => {
     fetchChannel();
-  }, []);
+  }, [username]);
 
   const fetchChannel = async () => {
     try {
@@ -54,6 +41,35 @@ const MyChannel = () => {
       console.log(error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleSubscribe = async () => {
+    try {
+      const res = await toggleSubscription(channel._id);
+
+      setChannel((prev) => ({
+        ...prev,
+        isSubscribed: res.data.isSubscribed,
+        subscribersCount: res.data.subscribersCount,
+      }));
+    } catch (error) {
+      console.log("Subscribe error:", error);
+    }
+  };
+  const isOwnChannel = user?._id === channel?._id;
+
+  const [openSubscribers, setOpenSubscribers] = useState(false);
+  const [subscribers, setSubscribers] = useState([]);
+
+  const fetchSubscribers = async () => {
+    try {
+      const res = await toGetSubscribers(channel._id);
+
+      setSubscribers(res.data.subscribers);
+      setOpenSubscribers(true);
+    } catch (error) {
+      console.log("error", error);
     }
   };
 
@@ -97,10 +113,12 @@ const MyChannel = () => {
               <p className="text-gray-500 mt-1">@{channel.username}</p>
 
               <div className="flex gap-6 mt-4 text-gray-600">
-                <span className="flex items-center gap-2">
-                  <Users size={18} />
+                <button
+                  onClick={fetchSubscribers}
+                  className="hover:underline cursor-pointer hover:text-blue-500"
+                >
                   {channel.subscribersCount} Subscribers
-                </span>
+                </button>
 
                 <span className="flex items-center gap-2">
                   <Video size={18} />
@@ -143,6 +161,12 @@ const MyChannel = () => {
           )}
         </div>
       </div>
+
+      <SubscribersModal
+        open={openSubscribers}
+        onClose={() => setOpenSubscribers(false)}
+        subscribers={subscribers}
+      />
     </div>
   );
 };

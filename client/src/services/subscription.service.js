@@ -10,3 +10,14 @@ export const toggleSubscription = async (channelId) => {
     throw error;
   }
 };
+
+export const toGetSubscribers = async (channelId) => {
+  try {
+    const res = await api.get(`/subscription/subscribers/${channelId}`);
+
+    return res.data;
+  } catch (error) {
+    console.log("Get subscribers error:", error);
+    throw error;
+  }
+};

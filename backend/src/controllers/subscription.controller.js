@@ -93,24 +93,12 @@ const getSubscribers = asyncHandler(async (req, res) => {
     {
       $addFields: {
         subscriber: { $first: "$subscriber" },
-
-        // check if current user is subscribed back to this subscriber
-        isSubscribed: {
-          $cond: {
-            if: {
-              $in: [req.user?._id, "$subscriber._id"],
-            },
-            then: true,
-            else: false,
-          },
-        },
       },
     },
 
     {
       $project: {
         subscriber: 1,
-        isSubscribed: 1,
         createdAt: 1,
       },
     },
@@ -175,6 +163,7 @@ const getSubscribedChannels = asyncHandler(async (req, res) => {
           { $limit: 1 }, // only latest
           {
             $project: {
+              _id: 1,
               title: 1,
               thumbnail: 1,
               duration: 1,
