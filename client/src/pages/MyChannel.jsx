@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { Users, Video } from "lucide-react";
 import VideoCard from "../components/VideoCard";
 import { getAllVideos } from "../services/Video.service";
 import { getUserChannel } from "../services/auth.service";
 import { useParams } from "react-router-dom";
+import { Bell } from "lucide-react";
 
 const MyChannel = () => {
   const { user } = useSelector((state) => state.auth);
@@ -12,6 +13,8 @@ const MyChannel = () => {
   const [channel, setChannel] = useState(null);
   const [channelVideos, setChannelVideos] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  const isOwnChannel = user?._id === channel?._id;
 
   const { username } = useParams();
 
@@ -92,15 +95,18 @@ const MyChannel = () => {
             </div>
           </div>
 
-          <button
-            className={`px-6 py-3 rounded-full font-semibold transition ${
-              channel.isSubscribed
-                ? "bg-gray-200"
-                : "bg-red-600 text-white hover:bg-red-700"
-            }`}
-          >
-            {channel.isSubscribed ? "Subscribed" : "Subscribe"}
-          </button>
+          {!isOwnChannel && (
+            <button
+              className={`px-5 py-2 rounded-full font-medium transition flex items-center justify-center gap-1 cursor-pointer ${
+                channel.isSubscribed
+                  ? "bg-gray-300 text-black hover:bg-gray-200"
+                  : "bg-red-600 text-white hover:bg-red-700"
+              }`}
+            >
+              <Bell size={18} />
+              {channel.isSubscribed ? "UnSubscribe" : "Subscribe"}
+            </button>
+          )}
         </div>
 
         {/* Videos */}

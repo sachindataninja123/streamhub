@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { ThumbsUp, Share2, Bell, Heart } from "lucide-react";
+import { ThumbsUp, Share2, Bell, Heart, Tv } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { getVideoById } from "../services/Video.service";
 import { setCurrentVideo } from "../store/slices/videoSlice";
 import SuggestedVideoCard from "../components/SuggestedVideoCard";
 import { Link } from "react-router-dom";
 import { toggleVideoLike } from "../services/Like.service";
+import { toggleSubscription } from "../services/subscription.service";
 
 const VideoPlayer = () => {
   const { videoId } = useParams();
@@ -14,6 +15,10 @@ const VideoPlayer = () => {
   const { currentVideo, videos } = useSelector((state) => state.video);
 
   const [showFullDesc, setShowFullDesc] = useState(false);
+
+  const { user } = useSelector((state) => state.auth);
+
+  const isOwnChannel = currentVideo?.owner?._id === user._id;
 
   useEffect(() => {
     const fetchVideo = async () => {
@@ -52,6 +57,25 @@ const VideoPlayer = () => {
       );
     } catch (error) {
       console.log(error);
+    }
+  };
+
+  const handleSubscribe = async () => {
+    try {
+      const res = await toggleSubscription(currentVideo.owner._id);
+
+      dispatch(
+        setCurrentVideo({
+          ...currentVideo,
+          owner: {
+            ...currentVideo.owner,
+            isSubscribed: res.data.isSubscribed,
+            subscribersCount: res.data.subscribersCount,
+          },
+        }),
+      );
+    } catch (error) {
+      console.log("Handle subscribe error: ", error);
     }
   };
 
@@ -94,7 +118,7 @@ const VideoPlayer = () => {
                   </p>
                 </Link>
                 <p className="text-xs text-gray-500">
-                  {currentVideo.subscribersCount ?? 0} subscribers
+                  {currentVideo.owner?.subscribersCount ?? 0} subscribers
                 </p>
               </div>
             </div>
@@ -119,10 +143,30 @@ const VideoPlayer = () => {
                 <Share2 size={16} />
                 Share
               </button>
-              <button className="flex items-center gap-1.5 bg-black text-white hover:bg-gray-800 transition-colors px-4 py-2 rounded-full text-sm font-medium">
-                <Bell size={16} />
-                Subscribe
-              </button>
+
+              {isOwnChannel ? (
+                <Link
+                  to={user ? `/channel/${user.username}` : "/login"}
+                  className="px-5 py-2 rounded-full bg-gray-300 hover:bg-gray-400 font-medium flex items-center justify-center gap-1 cursor-pointer"
+                >
+                  <Tv size={16} />
+                  View Channel
+                </Link>
+              ) : (
+                <button
+                  onClick={handleSubscribe}
+                  className={`px-5 py-2 rounded-full flex items-center justify-center gap-1 font-medium transition cursor-pointer ${
+                    currentVideo.owner.isSubscribed
+                      ? "bg-gray-200 text-black hover:bg-gray-300"
+                      : "bg-red-600 text-white hover:bg-red-700"
+                  }`}
+                >
+                  <Bell size={18} />
+                  {currentVideo.owner.isSubscribed
+                    ? "UnSubscribe"
+                    : "Subscribe"}
+                </button>
+              )}
             </div>
           </div>
 

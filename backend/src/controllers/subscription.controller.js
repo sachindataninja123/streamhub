@@ -17,6 +17,7 @@ const toggleSubscription = asyncHandler(async (req, res) => {
   }
 
   const channel = await User.findById(channelId);
+
   if (!channel) {
     throw new ApiError(404, "Channel not found!");
   }
@@ -26,24 +27,33 @@ const toggleSubscription = asyncHandler(async (req, res) => {
     channel: channelId,
   });
 
+  let isSubscribed;
+
   if (subscription) {
     await Subscription.findByIdAndDelete(subscription._id);
+    isSubscribed = false;
   } else {
     await Subscription.create({
       subscriber: req.user._id,
       channel: channelId,
     });
+    isSubscribed = true;
   }
 
-  return res
-    .status(200)
-    .json(
-      new ApiResponse(
-        200,
-        {},
-        subscription ? "Unsubscribed successfully!" : "Subscribed successfully!"
-      )
-    );
+  const subscribersCount = await Subscription.countDocuments({
+    channel: channelId,
+  });
+
+  return res.status(200).json(
+    new ApiResponse(
+      200,
+      {
+        isSubscribed,
+        subscribersCount,
+      },
+      isSubscribed ? "Subscribed successfully!" : "Unsubscribed successfully!"
+    )
+  );
 });
 
 const getSubscribers = asyncHandler(async (req, res) => {

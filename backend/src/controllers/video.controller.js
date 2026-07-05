@@ -69,17 +69,50 @@ const getVideoByIdController = asyncHandler(async (req, res) => {
     {
       $lookup: {
         from: "users",
-        localField: "owner",
-        foreignField: "_id",
-        as: "owner",
+        let: {
+          ownerId: "$owner",
+        },
         pipeline: [
           {
+            $match: {
+              $expr: {
+                $eq: ["$_id", "$$ownerId"],
+              },
+            },
+          },
+
+          {
+            $lookup: {
+              from: "subscriptions",
+              localField: "_id",
+              foreignField: "channel",
+              as: "subscribers",
+            },
+          },
+
+          {
+            $addFields: {
+              subscribersCount: {
+                $size: "$subscribers",
+              },
+
+              isSubscribed: {
+                $in: [req.user?._id, "$subscribers.subscriber"],
+              },
+            },
+          },
+
+          {
             $project: {
+              _id: 1,
               username: 1,
               avatar: 1,
+              subscribersCount: 1,
+              isSubscribed: 1,
             },
           },
         ],
+        as: "owner",
       },
     },
 
