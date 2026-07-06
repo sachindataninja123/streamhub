@@ -5,8 +5,11 @@ import { Outlet } from "react-router-dom";
 import { useEffect } from "react";
 import { getCurrentUser } from "../services/auth.service";
 import { logout, setLoading, setUser } from "../store/slices/authSlice";
+import { useState } from "react";
 
 const Layout = () => {
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -25,13 +28,16 @@ const Layout = () => {
     fetchUser();
   }, [dispatch]);
   return (
-    <div className="min-h-screen bg-zinc-100">
-      <Navbar />
+    <div className="flex flex-col min-h-screen">
+      <Navbar onToggleSidebar={() => setSidebarOpen((p) => !p)} />
+      <div className="flex flex-1">
+        <Sidebar isOpen={sidebarOpen} />
 
-      <div className="flex">
-        <Sidebar />
-
-        <main className="flex-1 min-w-0">
+        <main
+          className={`flex-1 overflow-y-auto transition-all mt-18 ${
+            sidebarOpen ? "ml-60" : "ml-0"
+          }`}
+        >
           <Outlet />
         </main>
       </div>

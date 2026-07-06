@@ -1,7 +1,7 @@
 import { NavLink } from "react-router-dom";
 import {
-  House,
-  Heart,
+  Home,
+  ThumbsUp,
   ListVideo,
   User,
   MessageCircle,
@@ -9,68 +9,122 @@ import {
   Clapperboard,
   History,
   Users,
+  ChevronDown,
+  Link,
 } from "lucide-react";
 import { useSelector } from "react-redux";
+import { useState, useEffect } from "react";
+import { getSubscribedChannels } from "../services/subscription.service";
 
-const Sidebar = () => {
+const Sidebar = ({ isOpen = true }) => {
   const { user } = useSelector((state) => state.auth);
+  const [subscriptions, setSubscriptions] = useState([]);
+  const [showAllSubs, setShowAllSubs] = useState(false);
 
-  const navLinkClass = ({ isActive }) =>
-    `flex items-center gap-4 p-3 rounded-xl transition-all duration-200 ${
-      isActive
-        ? "bg-red-600 text-white shadow-md"
-        : "text-gray-700 hover:bg-gray-200"
-    }`;
+  const fetchChannels = async () => {
+    try {
+      const res = await getSubscribedChannels(user._id);
+      setSubscriptions(res.data.subscribedChannels);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    if (user?._id) {
+      fetchChannels();
+    }
+  }, [user]);
+
+  const visibleSubs = showAllSubs ? subscriptions : subscriptions.slice(0, 4);
+
+  console.log(visibleSubs);
+
+  const link = ({ isActive }) =>
+    `flex items-center gap-4 px-3 py-3 rounded-lg text-[15px] font-medium transition-colors w-full text-left
+    ${isActive ? "bg-gray-200 font-semibold" : "hover:bg-gray-100 text-gray-700"}`;
+
+  if (!isOpen) return null;
 
   return (
-    <aside className="w-60 h-[calc(100vh-64px)] sticky top-16 border-r border-zinc-800 p-4 flex flex-col gap-2">
-      
-      <NavLink to="/" className={navLinkClass}>
-        <House size={22} />
-        Home
+    <aside className="fixed top-17 left-2 w-60 h-[calc(100vh-68px)] border-r border-gray-200 overflow-y-auto bg-white z-40">
+      {/* Main */}
+      <NavLink to="/" end className={link}>
+        <Home size={20} /> Home
+      </NavLink>
+      <NavLink to="/liked" className={link}>
+        <ThumbsUp size={20} /> Liked Videos
+      </NavLink>
+      <NavLink to="/history" className={link}>
+        <History size={20} /> History
+      </NavLink>
+      <NavLink to="/playlist" className={link}>
+        <ListVideo size={20} /> Playlists
+      </NavLink>
+      <NavLink to="/tweets" className={link}>
+        <MessageCircle size={20} /> Tweets
       </NavLink>
 
-      <NavLink to="/liked" className={navLinkClass}>
-        <Heart size={22} />
-        Liked
-      </NavLink>
+      <div className="h-px bg-gray-200 my-2" />
 
-      <NavLink to="/playlist" className={navLinkClass}>
-        <ListVideo size={22} />
-        Playlist
-      </NavLink>
-
-      <NavLink to="/tweets" className={navLinkClass}>
-        <MessageCircle size={22} />
-        Tweets
-      </NavLink>
-
-      <NavLink to="/history" className={navLinkClass}>
-        <History size={22} />
-        History
-      </NavLink>
-
-      <NavLink to="/subscriptions" className={navLinkClass}>
-        <Users size={22} />
+      {/* Subscriptions */}
+      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide px-3 py-2">
         Subscriptions
-      </NavLink>
+      </p>
 
-      <NavLink
-        to={user ? `/channel/${user.username}` : "/login"}
-        className={navLinkClass}
-      >
-        <Tv size={22} />
-        My Channel
-      </NavLink>
+      {visibleSubs.map((sub) => (
+        <NavLink
+          key={sub.channel._id}
+          to={`/channel/${sub.channel.username}`}
+          className="flex items-center gap-3 px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-colors"
+        >
+          {sub.channel.avatar?.url ? (
+            <img
+              src={sub.channel.avatar.url}
+              alt=""
+              className="w-8 h-8 rounded-full object-cover"
+            />
+          ) : (
+            <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-red-600 text-xs font-semibold shrink-0">
+              {sub.channel.username?.charAt(0).toUpperCase()}
+            </div>
+          )}
+          <span className="text-[14px] text-gray-700 truncate">
+            {sub.channel.username}
+          </span>
+        </NavLink>
+      ))}
 
-      <NavLink to="/my-videos" className={navLinkClass}>
-        <Clapperboard size={22} />
-        My Videos
-      </NavLink>
+      {subscriptions.length > 4 && (
+        <button
+          onClick={() => setShowAllSubs((p) => !p)}
+          className="flex items-center gap-3 px-3 py-2 w-full rounded-lg hover:bg-gray-100 text-sm text-gray-600 transition-colors"
+        >
+          <ChevronDown
+            size={18}
+            className={`transition-transform ${showAllSubs ? "rotate-180" : ""}`}
+          />
+          {showAllSubs ? "Show less" : `Show ${subscriptions.length - 4} more`}
+        </button>
+      )}
 
-      <NavLink to="/profile" className={navLinkClass}>
-        <User size={22} />
-        Profile
+      <div className="h-px bg-gray-200 my-2" />
+
+      {/* You section */}
+      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide px-3 py-2">
+        You
+      </p>
+      <NavLink to={`/channel/${user?.username}`} className={link}>
+        <Tv size={20} /> Your Channel
+      </NavLink>
+      <NavLink to="/my-videos" className={link}>
+        <Clapperboard size={20} /> Your Videos
+      </NavLink>
+      <NavLink to="/subscriptions" className={link}>
+        <Users size={20} /> Subscriptions
+      </NavLink>
+      <NavLink to="/profile" className={link}>
+        <User size={20} /> Profile
       </NavLink>
     </aside>
   );

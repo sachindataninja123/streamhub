@@ -1,6 +1,5 @@
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
-import Category from "../components/Category";
 import VideoCard from "../components/VideoCard";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
@@ -47,7 +46,6 @@ const Home = () => {
   return (
     <div className="min-h-screen text-white">
       <main className="flex-1 overflow-y-auto w-full">
-        <Category />
 
         <div
           className="grid gap-6 p-6
