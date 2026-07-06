@@ -107,8 +107,8 @@ const MyChannel = () => {
               className="w-40 h-40 rounded-full border-4 border-white object-cover shadow-lg"
             />
 
-            <div className="pb-4 ">
-              <h1 className="text-4xl font-bold mt-5">{channel.fullname}</h1>
+            <div className="pb-4">
+              <h1 className="text-3xl font-semibold px-1 bg-red-50 rounded-full inline">{channel.fullname}</h1>
 
               <p className="text-gray-500 mt-1">@{channel.username}</p>
 

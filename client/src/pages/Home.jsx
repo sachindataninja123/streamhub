@@ -61,7 +61,7 @@ const Home = () => {
               No videos uploaded yet.
             </div>
           ) : (
-            videos.map((video) => <VideoCard key={video._id} video={video} />)
+            videos.map((video) => <VideoCard key={video?._id} video={video} />)
           )}
         </div>
       </main>

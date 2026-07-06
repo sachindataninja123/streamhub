@@ -27,37 +27,37 @@ const VideoCard = ({ video }) => {
   };
 
   return (
-    <Link to={`/watch/${video._id}`} className="group">
+    <Link to={`/watch/${video?._id}`} className="group">
       {/* Thumbnail */}
       <div className="relative overflow-hidden rounded-xl">
         <img
-          src={video.thumbnail.url}
-          alt={video.title}
+          src={video?.thumbnail.url}
+          alt={video?.title}
           className="aspect-video w-full object-cover transition duration-300 group-hover:scale-105"
         />
 
         <span className="absolute bottom-2 right-2 rounded bg-black/80 px-2 py-1 text-xs text-white">
-          {video.duration}
+          {video?.duration}
         </span>
       </div>
 
       {/* Details */}
       <div className="flex gap-3 mt-3">
         <img
-          src={video.owner.avatar.url}
-          alt={video.owner.username}
+          src={video?.owner.avatar.url}
+          alt={video?.owner.username}
           className="w-10 h-10 rounded-full object-cover"
         />
 
         <div className="flex-1">
           <h2 className="font-semibold text-gray-900 line-clamp-2">
-            {video.title}
+            {video?.title}
           </h2>
 
-          <p className="text-sm text-gray-600 mt-1">{video.owner.username}</p>
+          <p className="text-sm text-gray-600 mt-1">{video?.owner.username}</p>
 
           <p className="text-sm text-gray-500">
-            {video.views} views • {timeAgo(video.createdAt)}
+            {video?.views} views • {timeAgo(video?.createdAt)}
           </p>
         </div>
       </div>

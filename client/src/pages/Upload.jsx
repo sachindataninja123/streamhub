@@ -11,6 +11,7 @@ const UploadVideo = () => {
 
   const [videoFile, setVideoFile] = useState(null);
   const [thumbnail, setThumbnail] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   const [videoPreview, setVideoPreview] = useState("");
   const [thumbnailPreview, setThumbnailPreview] = useState("");
@@ -38,6 +39,8 @@ const UploadVideo = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    setLoading(true);
 
     if (!title || !description || !videoFile || !thumbnail) {
       return alert("All fields are required.");
@@ -73,6 +76,7 @@ const UploadVideo = () => {
       alert(error.response?.data?.message || "Failed to upload video.");
     } finally {
       dispatch(setUploading(false));
+      setLoading(false);
     }
   };
 
@@ -190,9 +194,16 @@ const UploadVideo = () => {
 
             <button
               type="submit"
-              className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold transition"
+              className="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 cursor-pointer text-white font-semibold transition flex items-center justify-center gap-2"
             >
-              Upload Video
+              {loading ? (
+                "Uploading..."
+              ) : (
+                <>
+                  <Upload size={18} />
+                  Upload
+                </>
+              )}
             </button>
           </div>
         </div>
