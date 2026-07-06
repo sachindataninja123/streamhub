@@ -16,6 +16,7 @@ import MyChannel from "./pages/MyChannel";
 import MyVideos from "./pages/MyVideo";
 import EditVideo from "./pages/EditVideo";
 import History from "./pages/History";
+import Subscriptions from "./pages/Subscriptions";
 
 const App = () => {
   return (
@@ -43,6 +44,7 @@ const App = () => {
           <Route path="/my-videos" element={<MyVideos />} />
           <Route path="/videos/:videoId/edit" element={<EditVideo />} />
           <Route path="/history" element={<History />} />
+          <Route path="/subscriptions" element={<Subscriptions />} />
         </Route>
       </Route>
     </Routes>

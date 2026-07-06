@@ -7,7 +7,8 @@ import {
   MessageCircle,
   Tv,
   Clapperboard,
-  History
+  History,
+  Users,
 } from "lucide-react";
 import { useSelector } from "react-redux";
 
@@ -23,6 +24,7 @@ const Sidebar = () => {
 
   return (
     <aside className="w-60 h-[calc(100vh-64px)] sticky top-16 border-r border-zinc-800 p-4 flex flex-col gap-2">
+      
       <NavLink to="/" className={navLinkClass}>
         <House size={22} />
         Home
@@ -46,6 +48,11 @@ const Sidebar = () => {
       <NavLink to="/history" className={navLinkClass}>
         <History size={22} />
         History
+      </NavLink>
+
+      <NavLink to="/subscriptions" className={navLinkClass}>
+        <Users size={22} />
+        Subscriptions
       </NavLink>
 
       <NavLink

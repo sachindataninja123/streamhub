@@ -18,7 +18,7 @@ const VideoPlayer = () => {
 
   const { user } = useSelector((state) => state.auth);
 
-  const isOwnChannel = currentVideo?.owner?._id === user._id;
+  const isOwnChannel = currentVideo?.owner?._id === user?._id;
 
   useEffect(() => {
     const fetchVideo = async () => {
