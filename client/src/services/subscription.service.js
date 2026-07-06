@@ -21,3 +21,13 @@ export const toGetSubscribers = async (channelId) => {
     throw error;
   }
 };
+
+export const getSubscribedChannels = async (subscriberId) => {
+  try {
+    const res = await api.get(`/subscription/channels/${subscriberId}`);
+
+    return res.data;
+  } catch (error) {
+    console.log("Get subscription error: ", error);
+  }
+};
