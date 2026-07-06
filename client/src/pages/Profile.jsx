@@ -52,10 +52,10 @@ const Profile = () => {
         <img
           src={
             user.coverImage?.url ||
-            "/public/banner.jpeg"
+            "/public/image.png"
           }
           alt="Cover"
-          className="w-full h-full object-cover object-top"
+          className="w-full h-full object-cover"
         />
 
       </div>

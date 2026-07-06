@@ -33,7 +33,7 @@ const LikedVideos = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-8">
-      <h1 className="text-2xl font-bold mb-8">Liked Videos</h1>
+      <h1 className="text-2xl font-semibold mb-8">Liked Videos</h1>
 
       {likedVideos.length === 0 ? (
         <div className="text-center text-gray-500 py-20">

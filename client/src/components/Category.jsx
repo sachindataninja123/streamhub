@@ -17,7 +17,7 @@ const Category = () => {
             {categories.map((item) => (
                 <button
                     key={item}
-                    className="bg-zinc-700 whitespace-nowrap px-4 py-2 rounded-lg hover:bg-white hover:text-black"
+                    className="bg-red-600 whitespace-nowrap px-4 py-2 rounded-lg hover:bg-gray-300 hover:text-black cursor-pointer"
                 >
                     {item}
                 </button>
