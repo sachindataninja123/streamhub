@@ -30,3 +30,15 @@ export const toggleCommentLike = async (commentId) => {
     console.log("Toggle Comment Error:", error);
   }
 };
+
+export const toggleTweetLike = async (tweetId) => {
+  try {
+    const res = await api.post(`/likes/tweet/${tweetId}`);
+    
+    return res.data;
+  } catch (error) {
+    console.log("Toggle Tweet Like Error:", error);
+
+    throw error;
+  }
+};

@@ -12,7 +12,7 @@ export const createTweet = async (data) => {
 
 export const getAllTweets = async () => {
   try {
-    const res = await api.get("/tweets");
+    const res = await api.get("/tweets/all");
     return res.data;
   } catch (error) {
     console.log("Get all tweets error:", error);

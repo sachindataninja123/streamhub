@@ -12,7 +12,7 @@ const tweetRouter = express.Router();
 
 tweetRouter.post("/create", isAuth, createTweet);
 tweetRouter.get("/user/:userId", isAuth, getUserTweets);
-tweetRouter.get("/", isAuth, getAllTweets);
+tweetRouter.get("/all", isAuth, getAllTweets);
 tweetRouter.patch("/update/:tweetId", isAuth, updateTweet);
 tweetRouter.delete("/delete/:tweetId", isAuth, deleteTweet);
 

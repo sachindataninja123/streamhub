@@ -59,7 +59,7 @@ const Sidebar = ({ isOpen = true }) => {
       <NavLink to="/playlist" className={link}>
         <ListVideo size={20} /> Playlists
       </NavLink>
-      <NavLink to="/tweets" className={link}>
+      <NavLink to="/community" className={link}>
         <Users size={20} /> Community
       </NavLink>
 

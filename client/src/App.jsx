@@ -1,6 +1,5 @@
 import React from "react";
 import { Routes, Route } from "react-router-dom";
-import Tweets from "./pages/Tweets";
 import Playlist from "./pages/Playlist";
 import LikedVideos from "./pages/LikedVideos";
 import Profile from "./pages/Profile";
@@ -17,6 +16,7 @@ import MyVideos from "./pages/MyVideo";
 import EditVideo from "./pages/EditVideo";
 import History from "./pages/History";
 import Subscriptions from "./pages/Subscriptions";
+import Community from "./pages/Community";
 
 const App = () => {
   return (
@@ -37,7 +37,7 @@ const App = () => {
           <Route path="/edit-profile" element={<EditProfile />} />
           <Route path="/liked" element={<LikedVideos />} />
           <Route path="/playlist" element={<Playlist />} />
-          <Route path="/tweets" element={<Tweets />} />
+          <Route path="/community" element={<Community />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/watch/:videoId" element={<VideoPlayer />} />
           <Route path="/channel/:username" element={<MyChannel />} />

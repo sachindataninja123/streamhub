@@ -39,7 +39,7 @@ const getUserTweets = asyncHandler(async (req, res) => {
 
   return res
     .status(200)
-    .json(new ApiResponse(200, tweets, "All tweets fetched successfully!"));
+    .json(new ApiResponse(200, tweets, "Users tweet fetched successfully!"));
 });
 
 const updateTweet = asyncHandler(async (req, res) => {
@@ -99,12 +99,7 @@ const deleteTweet = asyncHandler(async (req, res) => {
 
 const getAllTweets = asyncHandler(async (req, res) => {
   const tweets = await Tweet.aggregate([
-    // newest first
-    {
-      $sort: {
-        createdAt: -1,
-      },
-    },
+    { $sort: { createdAt: -1 } },
 
     // owner details
     {
@@ -137,18 +132,17 @@ const getAllTweets = asyncHandler(async (req, res) => {
 
     {
       $addFields: {
-        owner: {
-          $first: "$owner",
-        },
-
-        likesCount: {
-          $size: "$likes",
-        },
-
+        owner: { $first: "$owner" },
+        likesCount: { $size: "$likes" },
         isLiked: {
           $cond: {
             if: {
-              $in: [req.user?._id, "$likes.likedBy"],
+              $in: [
+                req.user?._id //  mongoose already gives ObjectId from isAuth
+                  ? new mongoose.Types.ObjectId(req.user._id)
+                  : null,
+                "$likes.likedBy",
+              ],
             },
             then: true,
             else: false,
@@ -168,13 +162,13 @@ const getAllTweets = asyncHandler(async (req, res) => {
     },
   ]);
 
-  return res.status(200).json(
-    new ApiResponse(
-      200,
-      tweets,
-      "Tweets fetched successfully!"
-    )
-  );
+  if (!tweets.length) {
+    throw new ApiError(404, "No tweets found!");
+  }
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, tweets, "Tweets fetched successfully!"));
 });
 
-export { createTweet, getUserTweets, updateTweet, deleteTweet,getAllTweets };
+export { createTweet, getUserTweets, updateTweet, deleteTweet, getAllTweets };
