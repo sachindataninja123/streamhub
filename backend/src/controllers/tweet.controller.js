@@ -177,4 +177,4 @@ const getAllTweets = asyncHandler(async (req, res) => {
   );
 });
 
-export { createTweet, getUserTweets, updateTweet, deleteTweet };
+export { createTweet, getUserTweets, updateTweet, deleteTweet,getAllTweets };
