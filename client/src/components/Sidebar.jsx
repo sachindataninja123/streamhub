@@ -37,9 +37,7 @@ const Sidebar = ({ isOpen = true }) => {
   }, [user]);
 
   const visibleSubs = showAllSubs ? subscriptions : subscriptions.slice(0, 4);
-
-  console.log(visibleSubs);
-
+  
   const link = ({ isActive }) =>
     `flex items-center gap-4 px-3 py-3 rounded-lg text-[15px] font-medium transition-colors w-full text-left
     ${isActive ? "bg-gray-200 font-semibold" : "hover:bg-gray-100 text-gray-700"}`;
@@ -114,15 +112,16 @@ const Sidebar = ({ isOpen = true }) => {
       <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide px-3 py-2">
         You
       </p>
+      <NavLink to="/subscriptions" className={link}>
+        <Users size={20} /> Subscriptions
+      </NavLink>
       <NavLink to={`/channel/${user?.username}`} className={link}>
         <Tv size={20} /> Your Channel
       </NavLink>
       <NavLink to="/my-videos" className={link}>
         <Clapperboard size={20} /> Your Videos
       </NavLink>
-      <NavLink to="/subscriptions" className={link}>
-        <Users size={20} /> Subscriptions
-      </NavLink>
+
       <NavLink to="/profile" className={link}>
         <User size={20} /> Profile
       </NavLink>

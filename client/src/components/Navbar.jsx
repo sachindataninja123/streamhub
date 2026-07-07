@@ -1,177 +1,16 @@
-// import { useEffect, useRef, useState } from "react";
-// import {
-//   Search,
-//   Bell,
-//   Plus,
-//   Upload,
-//   PencilLine,
-//   LogIn,
-//   LogOut,
-// } from "lucide-react";
-// import { useSelector } from "react-redux";
-// import { Link } from "react-router-dom";
-
-// const Navbar = () => {
-//   const user = useSelector((state) => state.auth.user);
-
-//   const [createOpen, setCreateOpen] = useState(false);
-//   const [profileOpen, setProfileOpen] = useState(false);
-
-//   const createRef = useRef(null);
-//   const profileRef = useRef(null);
-
-//   useEffect(() => {
-//     const handleClickOutside = (e) => {
-//       if (createRef.current && !createRef.current.contains(e.target)) {
-//         setCreateOpen(false);
-//       }
-
-//       if (profileRef.current && !profileRef.current.contains(e.target)) {
-//         setProfileOpen(false);
-//       }
-//     };
-
-//     document.addEventListener("mousedown", handleClickOutside);
-
-//     return () => document.removeEventListener("mousedown", handleClickOutside);
-//   }, []);
-
-//   return (
-//     <header className="sticky top-0 h-16 bg-gray-100 border-b border-zinc-300 z-50 flex items-center justify-between px-6">
-//       {/* Logo */}
-
-//       <Link to="/">
-//         <h1 className="text-2xl font-bold text-red-600">StreamHub</h1>
-//       </Link>
-
-//       {/* Search */}
-
-//       <div className="flex items-center">
-//         <input
-//           placeholder="Search"
-//           className="bg-gray-200 px-7 py-3 rounded-l-full w-96 outline-none"
-//         />
-
-//         <button className="bg-gray-400 px-5 py-3 rounded-r-full text-white cursor-pointer hover:bg-gray-500 transition">
-//           <Search size={20} />
-//         </button>
-//       </div>
-
-//       {/* Right Section */}
-
-//       <div className="flex items-center gap-5">
-//         {/* CREATE */}
-
-//         <div className="relative" ref={createRef}>
-//           <button
-//             onClick={() => {
-//               setCreateOpen((prev) => !prev);
-//               setProfileOpen(false);
-//             }}
-//             className="flex items-center gap-2 bg-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-full cursor-pointer"
-//           >
-//             <Plus size={18} />
-//             Create
-//           </button>
-
-//           {createOpen && (
-//             <div className="absolute right-0 mt-4 w-42 bg-gray-100 rounded-md shadow-xl overflow-hidden">
-//               <Link
-//                 to="/upload"
-//                 onClick={() => setCreateOpen(false)}
-//                 className="flex items-center gap-3 px-4 py-3 border-b hover:bg-blue-100"
-//               >
-//                 <Upload size={18} />
-//                 Upload Video
-//               </Link>
-
-//               <Link
-//                 to="/tweet/create"
-//                 onClick={() => setCreateOpen(false)}
-//                 className="flex items-center gap-3 px-4 py-3 hover:bg-blue-100"
-//               >
-//                 <PencilLine size={18} />
-//                 Create Tweet
-//               </Link>
-//             </div>
-//           )}
-//         </div>
-
-//         {/* Notification */}
-
-//         <button className="hover:text-red-600 transition cursor-pointer">
-//           <Bell />
-//         </button>
-
-//         {/* PROFILE */}
-
-//         <div className="relative" ref={profileRef}>
-//           <button
-//             onClick={() => {
-//               setProfileOpen((prev) => !prev);
-//               setCreateOpen(false);
-//             }}
-//             className="rounded-full border-2 border-red-500 w-11 h-11 overflow-hidden cursor-pointer"
-//           >
-//             <img
-//               src={user?.avatar?.url}
-//               alt={user?.fullname}
-//               className="w-full h-full object-cover"
-//             />
-//           </button>
-
-//           {profileOpen && (
-//             <div className="absolute right-0 mt-3 w-52 bg-gray-100 rounded-md shadow-xl  overflow-hidden">
-//               {/* User Info */}
-
-//               <div className="px-4 py-4 border-b">
-//                 <div className="flex gap-3">
-//                   <img
-//                     src={user?.avatar?.url}
-//                     alt={user?.fullname}
-//                     className="w-12 h-12 rounded-full object-cover"
-//                   />
-
-//                   <div>
-//                     <h3 className="font-semibold text-gray-800">
-//                       {user?.fullname}
-//                     </h3>
-
-//                     <p className="text-sm text-gray-500 break-all">
-//                       {user?.email}
-//                     </p>
-//                   </div>
-//                 </div>
-//               </div>
-
-//               {/* Menu */}
-
-//               <div>
-//                 {user ? (
-//                   <button className="flex items-center gap-3 w-full px-4 py-3 hover:bg-red-50 text-red-600 cursor-pointer">
-//                     <LogOut size={18} />
-//                     Logout
-//                   </button>
-//                 ) : (
-//                   <button className="flex items-center gap-3 w-full px-4 py-3 hover:bg-gray-100 cursor-pointer">
-//                     <LogIn size={18} />
-//                     Login
-//                   </button>
-//                 )}
-//               </div>
-//             </div>
-//           )}
-//         </div>
-//       </div>
-//     </header>
-//   );
-// };
-
-// export default Navbar;
-
-
 import { useEffect, useRef, useState } from "react";
-import { Search, Bell, Plus, Upload, PencilLine, LogIn, LogOut, Settings, Mic } from "lucide-react";
+import {
+  Search,
+  Bell,
+  Plus,
+  Upload,
+  PencilLine,
+  Menu,
+  LogIn,
+  LogOut,
+  Settings,
+  Mic,
+} from "lucide-react";
 import { useSelector, useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { logout } from "../store/slices/authSlice";
@@ -207,25 +46,22 @@ const Navbar = ({ onToggleSidebar }) => {
 
   return (
     <header className="fixed w-full top-0 h-17 bg-white border-b border-gray-200 z-50 flex items-center justify-between px-4 gap-4">
-
       {/* Left — hamburger + logo */}
       <div className="flex items-center gap-4 shrink-0">
         <button
           onClick={onToggleSidebar}
           className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-200 transition-colors cursor-pointer"
         >
-          <span className="flex flex-col gap-1">
-            <span className="w-5 h-0.5 bg-gray-700 block" />
-            <span className="w-5 h-0.5 bg-gray-700 block" />
-            <span className="w-5 h-0.5 bg-gray-700 block" />
+          <span className="flex font-bold flex-col gap-1">
+            <Menu size={24} />
           </span>
         </button>
 
         <Link to="/" className="flex items-center gap-1.5">
-          <div className="w-6 h-6 bg-red-600 rounded-md flex items-center justify-center">
+          <div className="w-7 h-5 bg-red-600 rounded-md flex items-center justify-center">
             <span className="text-white text-xs font-bold">▶</span>
           </div>
-          <span className="text-lg font-semibold ">
+          <span className="text-lg font-semibold tracking-tight">
             Stream<span className="text-red-600">Hub</span>
           </span>
         </Link>
@@ -245,11 +81,13 @@ const Navbar = ({ onToggleSidebar }) => {
 
       {/* Right */}
       <div className="flex items-center gap-3 shrink-0">
-
         {/* Create dropdown */}
         <div className="relative" ref={createRef}>
           <button
-            onClick={() => { setCreateOpen((p) => !p); setProfileOpen(false); }}
+            onClick={() => {
+              setCreateOpen((p) => !p);
+              setProfileOpen(false);
+            }}
             className="flex items-center gap-1.5 h-9 px-3 border border-gray-400 rounded-full text-sm font-medium hover:bg-gray-100 cursor-pointer transition-colors"
           >
             <Plus size={16} /> Create
@@ -284,11 +122,18 @@ const Navbar = ({ onToggleSidebar }) => {
         {/* Profile dropdown */}
         <div className="relative" ref={profileRef}>
           <button
-            onClick={() => { setProfileOpen((p) => !p); setCreateOpen(false); }}
+            onClick={() => {
+              setProfileOpen((p) => !p);
+              setCreateOpen(false);
+            }}
             className="w-11 h-11 rounded-full border border-red-600 overflow-hidden shrink-0 cursor-pointer"
           >
             {user?.avatar?.url ? (
-              <img src={user.avatar.url} alt={user.fullname} className="w-full h-full object-cover" />
+              <img
+                src={user.avatar.url}
+                alt={user.fullname}
+                className="w-full h-full object-cover"
+              />
             ) : (
               <div className="w-full h-full bg-red-100 flex items-center justify-center text-red-600 font-semibold text-sm">
                 {user?.fullname?.[0]?.toUpperCase()}
@@ -302,7 +147,11 @@ const Navbar = ({ onToggleSidebar }) => {
               <div className="px-4 py-3 border-b border-gray-100 flex gap-3 items-center">
                 <div className="w-10 h-10 rounded-full overflow-hidden shrink-0">
                   {user?.avatar?.url ? (
-                    <img src={user.avatar.url} alt="" className="w-full h-full object-cover" />
+                    <img
+                      src={user.avatar.url}
+                      alt=""
+                      className="w-full h-full object-cover"
+                    />
                   ) : (
                     <div className="w-full h-full bg-red-100 flex items-center justify-center text-red-600 font-semibold">
                       {user?.fullname?.[0]}
@@ -310,8 +159,12 @@ const Navbar = ({ onToggleSidebar }) => {
                   )}
                 </div>
                 <div className="min-w-0">
-                  <p className="font-semibold text-sm truncate">{user?.fullname}</p>
-                  <p className="text-xs text-gray-500 truncate">{user?.email}</p>
+                  <p className="font-semibold text-sm truncate">
+                    {user?.fullname}
+                  </p>
+                  <p className="text-xs text-gray-500 truncate">
+                    {user?.email}
+                  </p>
                 </div>
               </div>
 

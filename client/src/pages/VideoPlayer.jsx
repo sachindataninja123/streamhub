@@ -8,6 +8,8 @@ import SuggestedVideoCard from "../components/SuggestedVideoCard";
 import { Link } from "react-router-dom";
 import { toggleVideoLike } from "../services/Like.service";
 import { toggleSubscription } from "../services/subscription.service";
+import { addComment } from "../services/comments.service";
+import { addCommentSuccess } from "../store/slices/commentSlice";
 
 const VideoPlayer = () => {
   const { videoId } = useParams();
@@ -15,6 +17,8 @@ const VideoPlayer = () => {
   const { currentVideo, videos } = useSelector((state) => state.video);
 
   const [showFullDesc, setShowFullDesc] = useState(false);
+
+  const [comment, setComment] = useState("");
 
   const { user } = useSelector((state) => state.auth);
 
@@ -76,6 +80,23 @@ const VideoPlayer = () => {
       );
     } catch (error) {
       console.log("Handle subscribe error: ", error);
+    }
+  };
+
+  const handleAddComment = async (e) => {
+    e.preventDefault();
+
+    if (!comment.trim()) return;
+
+    try {
+      const res = await addComment(currentVideo._id, comment);
+
+      console.log(res.data);
+
+      dispatch(addCommentSuccess(res.data));
+      setComment("")
+    } catch (error) {
+      console.log("Handle comment error:", error);
     }
   };
 
@@ -204,14 +225,31 @@ const VideoPlayer = () => {
             </h2>
 
             {/* Comment input */}
-            <div className="flex gap-3 mb-6">
-              <div className="w-9 h-9 rounded-full bg-gray-200 shrink-0" />
-              <input
-                type="text"
-                placeholder="Add a comment..."
-                className="flex-1 border-b border-gray-300 focus:border-black outline-none bg-transparent text-sm pb-1 transition-colors"
-              />
-            </div>
+            <form onSubmit={handleAddComment}>
+              <div className="flex gap-3 mb-6">
+                <div className="w-9 h-9 rounded-full overflow-hidden bg-gray-200 shrink-0">
+                  <img
+                    className="w-full h-full object-cover"
+                    src={user?.avatar?.url}
+                    alt=""
+                  />{" "}
+                </div>
+                <input
+                  type="text"
+                  value={comment}
+                  onChange={(e) => setComment(e.target.value)}
+                  placeholder="Add a comment..."
+                  className="flex-1 border-b border-gray-300 focus:border-black outline-none bg-transparent text-sm pb-1 transition-colors"
+                />
+
+                <button
+                  type="submit"
+                  className="bg-gray-200 px-4 rounded-full cursor-pointer hover:bg-gray-300"
+                >
+                  Create
+                </button>
+              </div>
+            </form>
 
             <p className="text-gray-400 text-sm">
               Comments feature coming soon...
