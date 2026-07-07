@@ -184,10 +184,6 @@ const getVideoComments = asyncHandler(async (req, res) => {
     options
   );
 
-  if (!comments.docs.length) {
-    throw new ApiError(404, "No comments found!");
-  }
-
   return res
     .status(200)
     .json(new ApiResponse(200, comments, "Comments fetched successfully"));

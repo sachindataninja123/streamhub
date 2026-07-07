@@ -39,6 +39,17 @@ const CommentSection = ({ videoId }) => {
       dispatch(fetchCommentsSuccess(res.data));
     } catch (err) {
       dispatch(fetchCommentsFailure(err.message));
+
+      // Clear old comments
+
+      dispatch(
+        fetchCommentsSuccess({
+          docs: [],
+          page: 1,
+          totalPages: 1,
+          totalDocs: 0,
+        }),
+      );
     }
   };
 
@@ -147,13 +158,24 @@ const CommentSection = ({ videoId }) => {
       {/* Comments */}
 
       {loading ? (
-        <p>Loading...</p>
+        <div className="py-8 text-center text-gray-500">
+          Loading comments...
+        </div>
+      ) : comments.length === 0 ? (
+        <div className="py-10 text-center">
+          <p className="text-gray-500 text-lg">No comments yet</p>
+
+          <p className="text-sm text-gray-400 mt-1">
+            Be the first to share your thoughts.
+          </p>
+        </div>
       ) : (
         comments.map((item) => (
-          <div key={item?._id} className="flex gap-4 mb-7">
+          <div key={item._id} className="flex gap-4 mb-7">
             <img
-              src={item?.owner?.avatar?.url}
+              src={item.owner?.avatar?.url}
               className="w-10 h-10 rounded-full object-cover"
+              alt={item.owner?.username}
             />
 
             <div className="flex flex-1 justify-between gap-4">
@@ -166,16 +188,16 @@ const CommentSection = ({ videoId }) => {
                   <input
                     value={editText}
                     onChange={(e) => setEditText(e.target.value)}
-                    className="border-b outline-none mt-2 w-full"
+                    className="w-full border-b border-gray-300 outline-none mt-2 py-1"
                   />
                 ) : (
                   <p className="mt-2 wrap-break-word">{item.content}</p>
                 )}
 
-                <div className="flex items-center justify-start gap-4 mt-3 text-gray-500 text-sm">
+                <div className="flex items-center gap-4 mt-3">
                   <button
                     onClick={() => handleCommentLike(item)}
-                    className={`flex items-center gap-2 py-1 px-2 rounded-full transition ${
+                    className={`flex items-center gap-2 px-3 py-1 rounded-full transition ${
                       item.isLiked
                         ? "bg-red-100 text-red-600"
                         : "bg-gray-100 hover:bg-gray-200"
@@ -185,11 +207,11 @@ const CommentSection = ({ videoId }) => {
                       size={15}
                       fill={item.isLiked ? "currentColor" : "none"}
                     />
-                    <span className="text-md">{item.likesCount ?? 0}</span>
+
+                    <span>{item.likesCount ?? 0}</span>
                   </button>
                 </div>
               </div>
-
               {/* right side */}
               {user?._id === item.owner._id && (
                 <div className="flex items-center gap-2 shrink-0">
