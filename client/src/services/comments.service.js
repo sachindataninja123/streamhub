@@ -26,7 +26,7 @@ export const updateComment = async (commentId, content) => {
 
 export const deleteComment = async (commentId) => {
   try {
-    const res = await api.delete(`/comments/${commentId}`);
+    const res = await api.delete(`/comments/delete/${commentId}`);
 
     return res.data;
   } catch (error) {

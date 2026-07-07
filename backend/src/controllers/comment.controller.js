@@ -30,9 +30,16 @@ const addCommentController = asyncHandler(async (req, res) => {
     owner: req.user._id,
   });
 
+  const populatedComment = await Comment.findById(comment._id).populate(
+    "owner",
+    "username avatar"
+  );
+
   return res
     .status(201)
-    .json(new ApiResponse(201, comment, "comment is created successfully!"));
+    .json(
+      new ApiResponse(201, populatedComment, "comment is created successfully!")
+    );
 });
 
 const updateCommentController = asyncHandler(async (req, res) => {
@@ -61,7 +68,7 @@ const updateCommentController = asyncHandler(async (req, res) => {
       $set: { content },
     },
     { new: true }
-  );
+  ).populate("owner", "username avatar");
 
   return res
     .status(200)
@@ -100,7 +107,7 @@ const getVideoComments = asyncHandler(async (req, res) => {
   const { page = 1, limit = 10 } = req.query;
 
   if (!mongoose.Types.ObjectId.isValid(videoId)) {
-    throw new ApiError(400, "VideoId is invalid!"); 
+    throw new ApiError(400, "VideoId is invalid!");
   }
 
   const video = await Video.findById(videoId);
@@ -190,5 +197,5 @@ export {
   addCommentController,
   updateCommentController,
   deleteCommentController,
-  getVideoComments
+  getVideoComments,
 };
