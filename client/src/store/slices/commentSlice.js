@@ -68,7 +68,7 @@ const commentSlice = createSlice({
       state.updating = false;
 
       const index = state.comments.findIndex(
-        (comment) => comment._id === action.payload._id
+        (comment) => comment._id === action.payload._id,
       );
 
       if (index !== -1) {
@@ -92,7 +92,7 @@ const commentSlice = createSlice({
       state.deleting = false;
 
       state.comments = state.comments.filter(
-        (comment) => comment._id !== action.payload
+        (comment) => comment._id !== action.payload,
       );
 
       state.totalComments -= 1;
@@ -101,6 +101,22 @@ const commentSlice = createSlice({
     deleteCommentFailure: (state, action) => {
       state.deleting = false;
       state.error = action.payload;
+    },
+
+    toggleCommentLikeSuccess: (state, action) => {
+      const comment = state.comments.find((c) => c._id === action.payload);
+
+      if (comment) {
+        const currentLikes = Number(comment.likesCount || 0);
+
+        if (comment.isLiked) {
+          comment.likesCount = currentLikes - 1;
+        } else {
+          comment.likesCount = currentLikes + 1;
+        }
+
+        comment.isLiked = !comment.isLiked;
+      }
     },
 
     // ================= Utility =================
@@ -134,6 +150,7 @@ export const {
   deleteCommentFailure,
 
   clearComments,
+  toggleCommentLikeSuccess,
 } = commentSlice.actions;
 
 export default commentSlice.reducer;

@@ -6,17 +6,17 @@ import {
   fetchCommentsFailure,
   fetchCommentsStart,
   fetchCommentsSuccess,
+  toggleCommentLikeSuccess,
   updateCommentSuccess,
 } from "../store/slices/commentSlice";
-
 import {
   addComment,
   deleteComment,
   getVideoComments,
   updateComment,
 } from "../services/comments.service";
-
-import { Trash2, Pencil } from "lucide-react";
+import { Trash2, Pencil, ThumbsUp } from "lucide-react";
+import { toggleCommentLike } from "../services/Like.service";
 
 const CommentSection = ({ videoId }) => {
   const dispatch = useDispatch();
@@ -57,7 +57,7 @@ const CommentSection = ({ videoId }) => {
       dispatch(addCommentSuccess(res.data));
 
       setComment("");
-      setShowActions(false)
+      setShowActions(false);
     } catch (err) {
       console.log(err);
     }
@@ -85,6 +85,16 @@ const CommentSection = ({ videoId }) => {
       dispatch(deleteCommentSuccess(id));
     } catch (err) {
       console.log(err);
+    }
+  };
+
+  const handleCommentLike = async (comment) => {
+    try {
+      await toggleCommentLike(comment._id);
+
+      dispatch(toggleCommentLikeSuccess(comment._id));
+    } catch (error) {
+      console.log(error);
     }
   };
 
@@ -146,74 +156,86 @@ const CommentSection = ({ videoId }) => {
               className="w-10 h-10 rounded-full object-cover"
             />
 
-            <div className="flex-1">
-              <div className="flex justify-between">
-                <div>
-                  <h3 className="font-semibold text-sm">
-                    @{item.owner.username}
-                  </h3>
+            <div className="flex flex-1 justify-between gap-4">
+              <div className="flex-1">
+                <h3 className="font-semibold text-sm">
+                  @{item.owner.username}
+                </h3>
 
-                  {editingId === item._id ? (
-                    <input
-                      value={editText}
-                      onChange={(e) => setEditText(e.target.value)}
-                      className="border-b outline-none mt-2 w-full"
+                {editingId === item._id ? (
+                  <input
+                    value={editText}
+                    onChange={(e) => setEditText(e.target.value)}
+                    className="border-b outline-none mt-2 w-full"
+                  />
+                ) : (
+                  <p className="mt-2 wrap-break-word">{item.content}</p>
+                )}
+
+                <div className="flex items-center justify-start gap-4 mt-3 text-gray-500 text-sm">
+                  <button
+                    onClick={() => handleCommentLike(item)}
+                    className={`flex items-center gap-2 py-1 px-2 rounded-full transition ${
+                      item.isLiked
+                        ? "bg-red-100 text-red-600"
+                        : "bg-gray-100 hover:bg-gray-200"
+                    }`}
+                  >
+                    <ThumbsUp
+                      size={15}
+                      fill={item.isLiked ? "currentColor" : "none"}
                     />
+                    <span className="text-md">{item.likesCount ?? 0}</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* right side */}
+              {user?._id === item.owner._id && (
+                <div className="flex items-center gap-2 shrink-0">
+                  {editingId === item._id ? (
+                    <>
+                      <button
+                        onClick={() => handleUpdate(item._id)}
+                        className="px-4 py-1.5 rounded-full bg-green-600 text-white text-sm font-medium hover:bg-green-700 w-full transition cursor-pointer"
+                      >
+                        Save
+                      </button>
+
+                      <button
+                        onClick={() => {
+                          setEditingId(null);
+                          setEditText("");
+                        }}
+                        className="px-4 py-1.5 rounded-full bg-gray-200 text-gray-700 text-sm font-medium cursor-pointer hover:bg-gray-300 transition"
+                      >
+                        Cancel
+                      </button>
+                    </>
                   ) : (
-                    <p className="mt-2">{item.content}</p>
+                    <>
+                      <button
+                        onClick={() => {
+                          setEditingId(item._id);
+                          setEditText(item.content);
+                        }}
+                        className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-blue-100 text-blue-600 transition-all duration-200 cursor-pointer"
+                        title="Edit Comment"
+                      >
+                        <Pencil size={17} />
+                      </button>
+
+                      <button
+                        onClick={() => handleDelete(item._id)}
+                        className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-red-100 text-red-600 transition-all duration-200 cursor-pointer"
+                        title="Delete Comment"
+                      >
+                        <Trash2 size={17} />
+                      </button>
+                    </>
                   )}
                 </div>
-
-                {user?._id === item.owner._id && (
-                  <div className="flex items-center gap-2">
-                    {editingId === item._id ? (
-                      <>
-                        <button
-                          onClick={() => handleUpdate(item._id)}
-                          className="px-4 py-1.5 rounded-full bg-green-600 text-white text-sm font-medium hover:bg-green-700 transition cursor-pointer"
-                        >
-                          Save
-                        </button>
-
-                        <button
-                          onClick={() => {
-                            setEditingId(null);
-                            setEditText("");
-                          }}
-                          className="px-4 py-1.5 rounded-full bg-gray-200 text-gray-700 text-sm font-medium cursor-pointer hover:bg-gray-300 transition"
-                        >
-                          Cancel
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        <button
-                          onClick={() => {
-                            setEditingId(item._id);
-                            setEditText(item.content);
-                          }}
-                          className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-blue-100 text-blue-600 transition-all duration-200 cursor-pointer"
-                          title="Edit Comment"
-                        >
-                          <Pencil size={17} />
-                        </button>
-
-                        <button
-                          onClick={() => handleDelete(item._id)}
-                          className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-red-100 text-red-600 transition-all duration-200 cursor-pointer"
-                          title="Delete Comment"
-                        >
-                          <Trash2 size={17} />
-                        </button>
-                      </>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              <div className="text-gray-500 text-sm mt-2">
-                👍 {item.likesCount}
-              </div>
+              )}
             </div>
           </div>
         ))

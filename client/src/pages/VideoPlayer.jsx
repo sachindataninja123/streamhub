@@ -135,8 +135,8 @@ const VideoPlayer = () => {
                     : "bg-gray-100 hover:bg-gray-200"
                 }`}
               >
-                <Heart
-                  size={20}
+                <ThumbsUp
+                  size={18}
                   fill={currentVideo.isLiked ? "currentColor" : "none"}
                 />
 

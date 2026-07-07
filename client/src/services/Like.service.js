@@ -20,3 +20,13 @@ export const getLikedVideos = async () => {
     throw error;
   }
 };
+
+export const toggleCommentLike = async (commentId) => {
+  try {
+    const res = await api.post(`/likes/comment/${commentId}`);
+
+    return res.data;
+  } catch (error) {
+    console.log("Toggle Comment Error:", error);
+  }
+};
