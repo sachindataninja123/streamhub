@@ -37,7 +37,7 @@ const Sidebar = ({ isOpen = true }) => {
   }, [user]);
 
   const visibleSubs = showAllSubs ? subscriptions : subscriptions.slice(0, 4);
-  
+
   const link = ({ isActive }) =>
     `flex items-center gap-4 px-3 py-3 rounded-lg text-[15px] font-medium transition-colors w-full text-left
     ${isActive ? "bg-gray-200 font-semibold" : "hover:bg-gray-100 text-gray-700"}`;
@@ -60,7 +60,7 @@ const Sidebar = ({ isOpen = true }) => {
         <ListVideo size={20} /> Playlists
       </NavLink>
       <NavLink to="/tweets" className={link}>
-        <MessageCircle size={20} /> Tweets
+        <Users size={20} /> Community
       </NavLink>
 
       <div className="h-px bg-gray-200 my-2" />

@@ -67,13 +67,14 @@ const toggleCommentLike = asyncHandler(async (req, res) => {
 });
 
 const toggleTweetLike = asyncHandler(async (req, res) => {
-  const tweetId = req.params;
+  const { tweetId } = req.params;
 
   if (!mongoose.Types.ObjectId.isValid(tweetId)) {
-    throw new ApiError(400, "TweetId is not  valid!");
+    throw new ApiError(400, "TweetId is not valid!");
   }
 
   const tweet = await Tweet.findById(tweetId);
+
   if (!tweet) {
     throw new ApiError(404, "Tweet not found!");
   }
@@ -83,21 +84,34 @@ const toggleTweetLike = asyncHandler(async (req, res) => {
     likedBy: req.user._id,
   });
 
+  let isLiked;
+
   if (likedTweet) {
     await Like.findByIdAndDelete(likedTweet._id);
+    isLiked = false;
   } else {
     await Like.create({
       tweet: tweetId,
       likedBy: req.user._id,
     });
+
+    isLiked = true;
   }
 
-  return res
-    .status(200)
-    .json(
-      new ApiResponse(200, {}, likedTweet ? "Tweet Unliked!" : "Tweet Liked!"),
-      ""
-    );
+  const likesCount = await Like.countDocuments({
+    tweet: tweetId,
+  });
+
+  return res.status(200).json(
+    new ApiResponse(
+      200,
+      {
+        isLiked,
+        likesCount,
+      },
+      isLiked ? "Tweet liked!" : "Tweet unliked!"
+    )
+  );
 });
 
 const getLikedVideos = asyncHandler(async (req, res) => {
