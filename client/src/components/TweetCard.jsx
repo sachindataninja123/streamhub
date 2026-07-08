@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Pencil, ThumbsUp, Trash2 } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
@@ -34,6 +34,12 @@ const TweetCard = ({ tweet }) => {
   const [tweetData, setTweetData] = useState(tweet);
   const isOwner = user?._id === tweetData.owner?._id;
 
+  console.log("Single tweet data",tweetData)
+
+  // useEffect(() => {
+  //   setTweetData(tweet);
+  // }, [tweet]);
+
   const handleLike = async () => {
     try {
       const res = await toggleTweetLike(tweetData._id);
@@ -52,7 +58,7 @@ const TweetCard = ({ tweet }) => {
     }
   };
 
-  const confirmDelete = async () => {
+  const handleDelete = async () => {
     try {
       await deleteTweet(tweetData._id);
 
@@ -69,8 +75,6 @@ const TweetCard = ({ tweet }) => {
       const updatedTweet = await updateTweetApi(tweetData._id, {
         content,
       });
-
-      console.log(updatedTweet);
 
       setTweetData(updatedTweet);
 
@@ -168,7 +172,7 @@ const TweetCard = ({ tweet }) => {
       <DeleteTweetModal
         open={showDelete}
         onClose={() => setShowDelete(false)}
-        onConfirm={confirmDelete}
+        onConfirm={handleDelete}
       />
       <EditTweetModal
         open={showEdit}

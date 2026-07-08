@@ -4,63 +4,7 @@ import TweetCard from "../components/TweetCard";
 import { useDispatch, useSelector } from "react-redux";
 import { openCreateModal, setTweets } from "../store/slices/tweetSlice";
 import { PenLine } from "lucide-react";
-
-// const Community = () => {
-//   const [loading, setLoading] = useState(true);
-
-//   const { tweets } = useSelector((state) => state.tweet);
-
-//   const dispatch = useDispatch();
-
-//   useEffect(() => {
-//     fetchTweets();
-//   }, []);
-
-//   const fetchTweets = async () => {
-//     try {
-//       const res = await getAllTweets();
-
-//       dispatch(setTweets(res.data));
-//     } catch (error) {
-//       console.log("Fetch Tweets Error:", error);
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-
-//   if (loading) {
-//     return (
-//       <div className="flex justify-center items-center h-[70vh]">
-//         Loading tweets...
-//       </div>
-//     );
-//   }
-
-//   return (
-//     <div className="max-w-3xl mx-auto py-8 px-4">
-//       <h1 className="text-3xl font-bold mb-8">Community</h1>
-
-//       <button
-//         onClick={() => dispatch(openCreateModal())}
-//         className="bg-red-600 text-white px-5 py-2 rounded-lg hover:bg-red-700"
-//       >
-//         Create Post
-//       </button>
-
-//       {tweets.length === 0 ? (
-//         <div className="text-center text-gray-500 py-20">No posts yet.</div>
-//       ) : (
-//         <div className="space-y-6">
-//           {tweets.map((tweet) => (
-//             <TweetCard key={tweet._id} tweet={tweet}  />
-//           ))}
-//         </div>
-//       )}
-//     </div>
-//   );
-// };
-
-// export default Community;
+import { Link } from "react-router-dom";
 
 const CommunityPage = () => {
   const [isloading, setIsLoading] = useState(true);
@@ -79,6 +23,8 @@ const CommunityPage = () => {
       const res = await getAllTweets();
 
       dispatch(setTweets(res.data));
+
+      console.log("all users", res.data)
     } catch (error) {
       console.log("Fetch Tweets Error:", error);
     } finally {
@@ -97,11 +43,21 @@ const CommunityPage = () => {
   return (
     <div className="max-w-2xl mx-auto py-8 px-4">
       {/* Header */}
-      <div className="mb-6">
-        <h1 className="text-xl font-semibold">Community</h1>
-        <p className="text-sm text-gray-400 mt-0.5">
-          Share your thoughts with the community
-        </p>
+      <div className="mb-6 flex items-center justify-between">
+        <div>
+          <h1 className="text-xl font-semibold">Community</h1>
+          <p className="text-sm text-gray-400 mt-0.5">
+            Share your thoughts with the community
+          </p>
+        </div>
+
+        <Link
+          to="/my-posts"
+          className="h-9 px-4 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-lg cursor-pointer transition-colors flex items-center gap-1.5"
+        >
+          <PenLine size={15} />
+          My Posts
+        </Link>
       </div>
 
       {/* Create box */}

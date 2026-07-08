@@ -37,10 +37,69 @@ const getUserTweets = asyncHandler(async (req, res) => {
     throw new ApiError(400, "UserId is invalid!");
   }
 
-  const tweets = await Tweet.find({ owner: userId }).sort({ createdAt: -1 });
-  if (!tweets.length) {
-    throw new ApiError(404, "No tweets found!");
-  }
+  const tweets = await Tweet.aggregate([
+    {
+      $match: {
+        owner: new mongoose.Types.ObjectId(userId),
+      },
+    },
+
+    {
+      $lookup: {
+        from: "users",
+        localField: "owner",
+        foreignField: "_id",
+        as: "owner",
+        pipeline: [
+          {
+            $project: {
+              username: 1,
+              avatar: 1,
+            },
+          },
+        ],
+      },
+    },
+
+    {
+      $lookup: {
+        from: "likes",
+        localField: "_id",
+        foreignField: "tweet",
+        as: "likes",
+      },
+    },
+
+    {
+      $addFields: {
+        owner: { $first: "$owner" },
+
+        likesCount: {
+          $size: "$likes",
+        },
+
+        isLiked: {
+          $in: [req.user?._id, "$likes.likedBy"],
+        },
+      },
+    },
+
+    {
+      $project: {
+        content: 1,
+        createdAt: 1,
+        owner: 1,
+        likesCount: 1,
+        isLiked: 1,
+      },
+    },
+
+    {
+      $sort: {
+        createdAt: -1,
+      },
+    },
+  ]);
 
   return res
     .status(200)

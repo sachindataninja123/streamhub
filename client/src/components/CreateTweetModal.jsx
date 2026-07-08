@@ -71,10 +71,10 @@ const CreateTweetModal = () => {
                 <img
                   src={user.avatar.url}
                   alt=""
-                  className="w-10 h-10 rounded-full object-cover flex-shrink-0"
+                  className="w-10 h-10 rounded-full object-cover shrink-0"
                 />
               ) : (
-                <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-red-600 font-semibold flex-shrink-0">
+                <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-red-600 font-semibold shrink-0">
                   {user?.username?.[0]?.toUpperCase()}
                 </div>
               )}
