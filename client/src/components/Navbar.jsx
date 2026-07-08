@@ -15,6 +15,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { logout } from "../store/slices/authSlice";
 import { logoutUser } from "../services/auth.service";
+import { openCreateModal } from "../store/slices/tweetSlice";
 
 const Navbar = ({ onToggleSidebar }) => {
   const { user } = useSelector((state) => state.auth);
@@ -22,6 +23,7 @@ const Navbar = ({ onToggleSidebar }) => {
   const navigate = useNavigate();
 
   const [createOpen, setCreateOpen] = useState(false);
+
   const [profileOpen, setProfileOpen] = useState(false);
 
   const createRef = useRef(null);
@@ -102,13 +104,15 @@ const Navbar = ({ onToggleSidebar }) => {
               >
                 <Upload size={16} className="text-gray-500" /> Upload video
               </Link>
-              <Link
-                to="/tweet/create"
-                onClick={() => setCreateOpen(false)}
+              <button
+                onClick={() => {
+                  setCreateOpen(false);
+                  dispatch(openCreateModal());
+                }}
                 className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-gray-50 transition-colors"
               >
                 <PencilLine size={16} className="text-gray-500" /> Create tweet
-              </Link>
+              </button>
             </div>
           )}
         </div>

@@ -16,13 +16,18 @@ const createTweet = asyncHandler(async (req, res) => {
     owner: req.user._id,
   });
 
-  if (!tweet) {
+  const populatedTweet = await Tweet.findById(tweet._id).populate(
+    "owner",
+    "username avatar"
+  );
+
+  if (!populatedTweet) {
     throw new ApiError(500, "Database error in creation of tweet");
   }
 
   return res
     .status(201)
-    .json(new ApiResponse(201, tweet, "Tweet created successfully!"));
+    .json(new ApiResponse(201, populatedTweet, "Tweet created successfully!"));
 });
 
 const getUserTweets = asyncHandler(async (req, res) => {
