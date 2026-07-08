@@ -15,6 +15,7 @@ import { logout } from "../store/slices/authSlice";
 
 const Profile = () => {
   const user = useSelector((state) => state.auth.user);
+  const {tweets} = useSelector((state) => state.tweet)
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -121,7 +122,7 @@ const Profile = () => {
           <div className="bg-white rounded-2xl shadow-lg p-8">
             <h2 className="text-zinc-500 text-lg">Tweets</h2>
 
-            <p className="text-5xl font-bold mt-3 text-red-600">0</p>
+            <p className="text-5xl font-bold mt-3 text-red-600">{tweets?.length}</p>
           </div>
         </div>
 
