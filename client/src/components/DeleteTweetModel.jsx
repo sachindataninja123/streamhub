@@ -1,4 +1,4 @@
-import { AlertTriangle } from "lucide-react";
+import { Trash2 } from "lucide-react";
 
 const DeleteTweetModal = ({ open, onClose, onConfirm }) => {
   if (!open) return null;
@@ -6,39 +6,39 @@ const DeleteTweetModal = ({ open, onClose, onConfirm }) => {
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center"
+      className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-xl w-105 p-6"
+        className="bg-white rounded-2xl w-full max-w-sm p-7 text-center shadow-xl"
       >
-        <div className="flex justify-center mb-4">
-          <div className="w-14 h-14 rounded-full bg-red-100 flex items-center justify-center">
-            <AlertTriangle className="text-red-600" size={28} />
-          </div>
+        {/* Icon */}
+        <div className="w-13 h-13 rounded-full bg-red-50 flex items-center justify-center mx-auto mb-4">
+          <Trash2 size={22} className="text-red-600" />
         </div>
 
-        <h2 className="text-xl font-semibold text-center">
-          Delete Post?
+        {/* Text */}
+        <h2 className="text-base font-semibold text-gray-900">
+          Delete this post?
         </h2>
-
-        <p className="text-center text-gray-500 mt-3">
+        <p className="text-sm text-gray-400 mt-2 leading-relaxed">
+          This post will be permanently deleted. <br />
           This action cannot be undone.
         </p>
 
-        <div className="flex gap-3 mt-8">
+        {/* Buttons */}
+        <div className="flex gap-2 mt-6">
           <button
             onClick={onClose}
-            className="flex-1 border rounded-lg py-2"
+            className="flex-1 h-9 rounded-xl border border-gray-200 text-sm font-medium hover:bg-gray-50 transition-colors"
           >
             Cancel
           </button>
-
           <button
             onClick={onConfirm}
-            className="flex-1 bg-red-600 text-white rounded-lg py-2 hover:bg-red-700"
+            className="flex-1 h-9 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-medium transition-colors flex items-center justify-center gap-1.5"
           >
-            Delete
+            <Trash2 size={14} /> Delete
           </button>
         </div>
       </div>

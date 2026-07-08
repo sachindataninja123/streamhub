@@ -129,10 +129,10 @@ const VideoPlayer = () => {
             <div className="flex items-center gap-2">
               <button
                 onClick={handleLike}
-                className={`flex items-center gap-2 px-5 py-2 rounded-full transition ${
+                className={`flex items-center gap-2 px-5 py-2 rounded-full transition cursor-pointer  ${
                   currentVideo.isLiked
                     ? "bg-red-100 text-red-600"
-                    : "bg-gray-100 hover:bg-gray-200"
+                    : "bg-gray-100 hover:bg-gray-200 "
                 }`}
               >
                 <ThumbsUp
@@ -142,7 +142,7 @@ const VideoPlayer = () => {
 
                 {currentVideo.likesCount}
               </button>
-              <button className="flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 transition-colors px-4 py-2 rounded-full text-sm font-medium">
+              <button className="flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 transition-colors px-4 py-2 rounded-full text-sm font-medium cursor-pointer ">
                 <Share2 size={16} />
                 Share
               </button>

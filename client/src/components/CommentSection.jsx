@@ -197,7 +197,7 @@ const CommentSection = ({ videoId }) => {
                 <div className="flex items-center gap-4 mt-3">
                   <button
                     onClick={() => handleCommentLike(item)}
-                    className={`flex items-center gap-2 px-3 py-1 rounded-full transition ${
+                    className={`flex items-center gap-2 px-3 py-1 rounded-full transition cursor-pointer  ${
                       item.isLiked
                         ? "bg-red-100 text-red-600"
                         : "bg-gray-100 hover:bg-gray-200"

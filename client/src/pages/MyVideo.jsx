@@ -6,6 +6,7 @@ import {
   getAllVideos,
   togglePublishStatus,
 } from "../services/Video.service";
+import { Trash2 } from "lucide-react";
 
 const MyVideos = () => {
   const { user } = useSelector((state) => state.auth);
@@ -107,11 +108,11 @@ const MyVideos = () => {
       )}
 
       {showDeleteModal && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+        <div onClick={(e) => e.stopPropagation()} className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
           <div className="bg-white rounded-2xl shadow-xl w-105 p-6">
-            <h2 className="text-2xl font-bold text-gray-800">Delete Video</h2>
+            <h2 className="text-base font-bold text-gray-800">Delete this Video</h2>
 
-            <p className="text-gray-500 mt-3">
+            <p className="text-gray-500 text-sm mt-3">
               Are you sure you want to delete
               <span className="font-semibold text-black">
                 {" "}
@@ -130,16 +131,16 @@ const MyVideos = () => {
                   setShowDeleteModal(false);
                   setSelectedVideo(null);
                 }}
-                className="px-5 py-2 rounded-lg border border-gray-300 hover:bg-gray-100"
+                className="flex-1 h-9 rounded-md bg-white text-black border hover:bg-gray-100 text-sm font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 Cancel
               </button>
 
               <button
                 onClick={handleDelete}
-                className="px-5 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white"
+                className="flex-1 h-9 cursor-pointer rounded-md bg-red-600 hover:bg-red-700 text-white text-sm font-medium transition-colors flex items-center justify-center gap-1.5"
               >
-                Delete
+                <Trash2 size={14} /> Delete
               </button>
             </div>
           </div>

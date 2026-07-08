@@ -63,14 +63,14 @@ const MyVideoCard = ({ video, onDelete, onTogglePublish }) => {
         <div className="flex items-center gap-2 mt-4 pt-3 border-t border-gray-100">
           <button
             onClick={() => navigate(`/videos/${video._id}/edit`)}
-            className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-blue-50 text-blue-600 border border-blue-200 hover:bg-blue-100 transition-colors"
+            className="flex items-center cursor-pointer  gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-blue-50 text-blue-600 border border-blue-200 hover:bg-blue-100 transition-colors"
           >
             <Pencil size={13} /> Edit
           </button>
 
           <button
             onClick={() => onDelete(video)}
-            className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 transition-colors"
+            className="flex cursor-pointer  items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 transition-colors"
           >
             <Trash2 size={13} /> Delete
           </button>
@@ -79,7 +79,7 @@ const MyVideoCard = ({ video, onDelete, onTogglePublish }) => {
 
           <button
             onClick={() => onTogglePublish(video._id)}
-            className={`flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg text-white transition-colors
+            className={`flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg text-white transition-colors cursor-pointer 
               ${video.isPublished
                 ? "bg-orange-500 hover:bg-orange-600"
                 : "bg-green-600 hover:bg-green-700"

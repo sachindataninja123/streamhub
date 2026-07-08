@@ -119,13 +119,13 @@ const TweetCard = ({ tweet }) => {
             <div className="flex gap-1">
               <button
                 onClick={() => setShowEdit(true)}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-blue-500 hover:bg-blue-50 transition-colors"
+                className="w-8 h-8 rounded-full flex items-center cursor-pointer  justify-center text-blue-500 hover:bg-blue-50 transition-colors"
               >
                 <Pencil size={15} />
               </button>
               <button
                 onClick={() => setShowDelete(true)}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-red-500 hover:bg-red-50 transition-colors"
+                className="w-8 h-8 rounded-full flex items-center cursor-pointer  justify-center text-red-500 hover:bg-red-50 transition-colors"
               >
                 <Trash2 size={15} />
               </button>
@@ -142,7 +142,7 @@ const TweetCard = ({ tweet }) => {
         <div className="flex items-center mt-3 pt-3 border-t border-gray-100">
           <button
             onClick={handleLike}
-            className={`flex items-center gap-1.5 h-7 px-3 rounded-full text-xs font-medium border transition-all
+            className={`flex items-center gap-1.5 h-7 px-3 rounded-full text-xs font-medium border transition-all cursor-pointer 
               ${
                 tweetData.isLiked
                   ? "bg-red-50 text-red-600 border-red-200"
