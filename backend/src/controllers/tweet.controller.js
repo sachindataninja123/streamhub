@@ -72,7 +72,7 @@ const updateTweet = asyncHandler(async (req, res) => {
     tweetId,
     { $set: { content } },
     { new: true }
-  );
+  ).populate("owner", "username avatar");
 
   return res
     .status(200)

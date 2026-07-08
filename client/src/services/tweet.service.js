@@ -33,7 +33,8 @@ export const getUserTweets = async (userId) => {
 export const updateTweet = async (tweetId, data) => {
   try {
     const res = await api.patch(`/tweets/update/${tweetId}`, data);
-    return res.data;
+
+    return res.data.data;
   } catch (error) {
     console.log("Update tweet error:", error);
     throw error;

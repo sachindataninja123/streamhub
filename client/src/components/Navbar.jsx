@@ -109,7 +109,7 @@ const Navbar = ({ onToggleSidebar }) => {
                   setCreateOpen(false);
                   dispatch(openCreateModal());
                 }}
-                className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-gray-50 transition-colors"
+                className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-gray-50 w-full transition-colors"
               >
                 <PencilLine size={16} className="text-gray-500" /> Create tweet
               </button>
