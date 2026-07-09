@@ -1,10 +1,13 @@
 import { Link } from "react-router-dom";
 import { MoreVertical } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
+import { openAddToPlaylistModal } from "../store/slices/playlistSlice";
+import { useDispatch } from "react-redux";
 
 const VideoCard = ({ video }) => {
   const [showMenu, setShowMenu] = useState(false);
   const menuRef = useRef(null);
+  const dispatch = useDispatch();
 
   useEffect(() => {
     const handleOutsideClick = (e) => {
@@ -15,8 +18,7 @@ const VideoCard = ({ video }) => {
 
     document.addEventListener("mousedown", handleOutsideClick);
 
-    return () =>
-      document.removeEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, []);
 
   const timeAgo = (date) => {
@@ -87,7 +89,10 @@ const VideoCard = ({ video }) => {
 
               {showMenu && (
                 <div className="absolute right-0 top-8 w-52 bg-white rounded-xl shadow-lg border py-2 z-50">
-                  <button className="w-full text-left px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                  <button
+                    onClick={() => dispatch(openAddToPlaylistModal(video._id))}
+                    className="w-full text-left px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                  >
                     Add to Playlist
                   </button>
 
@@ -103,9 +108,7 @@ const VideoCard = ({ video }) => {
             </div>
           </div>
 
-          <p className="text-sm text-gray-600 mt-1">
-            {video?.owner?.username}
-          </p>
+          <p className="text-sm text-gray-600 mt-1">{video?.owner?.username}</p>
 
           <p className="text-sm text-gray-500">
             {video?.views} views • {timeAgo(video?.createdAt)}

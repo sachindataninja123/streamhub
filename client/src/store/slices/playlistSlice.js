@@ -4,6 +4,8 @@ const initialState = {
   playlists: [],
   currentPlaylist: null,
   isCreateModalOpen: false,
+  isAddToPlaylistOpen: false,
+  selectedVideoId: null,
 };
 
 const playlistSlice = createSlice({
@@ -49,6 +51,16 @@ const playlistSlice = createSlice({
     closeCreatePlaylistModal: (state) => {
       state.isCreateModalOpen = false;
     },
+
+    openAddToPlaylistModal: (state, action) => {
+      state.isAddToPlaylistOpen = true;
+      state.selectedVideoId = action.payload;
+    },
+
+    closeAddToPlaylistModal: (state) => {
+      state.isAddToPlaylistOpen = false;
+      state.selectedVideoId = null;
+    },
   },
 });
 
@@ -60,6 +72,8 @@ export const {
   setCurrentPlaylist,
   openCreatePlaylistModal,
   closeCreatePlaylistModal,
+  openAddToPlaylistModal,
+  closeAddToPlaylistModal
 } = playlistSlice.actions;
 
 export default playlistSlice.reducer;
