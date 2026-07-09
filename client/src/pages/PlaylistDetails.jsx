@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import {
   Calendar,
   Eye,
@@ -16,13 +16,18 @@ import {
 } from "../services/playlist.service";
 import { useDispatch, useSelector } from "react-redux";
 import { setCurrentPlaylist } from "../store/slices/playlistSlice";
+import EditPlaylistModal from "../components/EditPlaylistModal";
+import DeleteConfirmModel from "../components/DeleteConfirmModel";
 
 const PlaylistDetails = () => {
   const { playlistId } = useParams();
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const [loading, setLoading] = useState(true);
   const [hoveredVideo, setHoveredVideo] = useState(null);
+  const [editOpen, setEditOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
 
   const { currentPlaylist } = useSelector((state) => state.playlist);
 
@@ -146,14 +151,14 @@ const PlaylistDetails = () => {
 
           <div className="flex items-center gap-3 mt-6 pb-6 border-b border-gray-100">
             <img
-              src={currentPlaylist.owner.avatar.url}
-              alt={currentPlaylist.owner.username}
+              src={currentPlaylist?.owner?.avatar?.url}
+              alt={currentPlaylist?.owner.username}
               className="w-11 h-11 rounded-full object-cover ring-2 ring-white shadow-sm"
             />
 
             <div>
               <h3 className="font-semibold text-gray-900 text-sm">
-                {currentPlaylist.owner.username}
+                {currentPlaylist?.owner.username}
               </h3>
               <p className="text-xs text-gray-500 uppercase tracking-wide">
                 Playlist owner
@@ -164,18 +169,18 @@ const PlaylistDetails = () => {
           <div className="mt-6 flex flex-col gap-3 text-sm text-gray-600 ">
             <div className="flex items-center gap-2.5">
               <PlaySquare size={16} className="text-violet-500" />
-              {currentPlaylist.totalVideos} videos
+              {currentPlaylist?.totalVideos} videos
             </div>
 
             <div className="flex items-center gap-2.5">
               <Eye size={16} className="text-violet-500" />
-              {currentPlaylist.totalViews.toLocaleString()} total views
+              {currentPlaylist?.totalViews.toLocaleString()} total views
             </div>
 
             <div className="flex items-center gap-2.5">
               <Calendar size={16} className="text-violet-500" />
               Created{" "}
-              {new Date(currentPlaylist.createdAt).toLocaleDateString("en-US", {
+              {new Date(currentPlaylist?.createdAt).toLocaleDateString("en-US", {
                 month: "short",
                 day: "numeric",
                 year: "numeric",
@@ -184,12 +189,18 @@ const PlaylistDetails = () => {
           </div>
 
           <div className="flex gap-3 mt-8">
-            <button className="flex items-center justify-center gap-2 flex-1 bg-blue-500 hover:bg-blue-600 transition-colors text-white text-sm font-medium px-4 py-2.5 rounded-lg cursor-pointer">
+            <button
+              onClick={() => setEditOpen(true)}
+              className="flex items-center justify-center gap-2 flex-1 bg-blue-500 hover:bg-blue-600 transition-colors text-white text-sm font-medium px-4 py-2.5 rounded-lg cursor-pointer"
+            >
               <Edit size={16} />
               Edit
             </button>
 
-            <button className="flex items-center justify-center gap-2 flex-1 bg-red-500 hover:bg-red-600 border border-gray-200 hover:border-red-200 transition-colors text-white text-sm font-medium px-4 py-2.5 rounded-lg cursor-pointer">
+            <button
+              onClick={() => setDeleteOpen(true)}
+              className="flex items-center justify-center gap-2 flex-1 bg-red-500 hover:bg-red-600 border border-gray-200 hover:border-red-200 transition-colors text-white text-sm font-medium px-4 py-2.5 rounded-lg cursor-pointer"
+            >
               <Trash2 size={16} />
               Delete
             </button>
@@ -202,7 +213,7 @@ const PlaylistDetails = () => {
             <h2 className="text-2xl font-bold tracking-tight text-gray-900">
               Videos
             </h2>
-            {currentPlaylist.videos.length > 0 && (
+            {currentPlaylist?.videos.length > 0 && (
               <span className="text-sm text-gray-400 font-mono">
                 {currentPlaylist.videos.length}{" "}
                 {currentPlaylist.videos.length === 1 ? "item" : "items"}
@@ -210,7 +221,7 @@ const PlaylistDetails = () => {
             )}
           </div>
 
-          {currentPlaylist.videos.length === 0 ? (
+          {currentPlaylist?.videos.length === 0 ? (
             <div className="bg-gray-50 border border-dashed border-gray-200 rounded-2xl p-14 text-center">
               <PlaySquare size={48} className="mx-auto text-gray-300" />
               <h3 className="mt-4 text-lg font-semibold text-gray-900">
@@ -222,7 +233,7 @@ const PlaylistDetails = () => {
             </div>
           ) : (
             <div className="space-y-3">
-              {currentPlaylist.videos.map((video, index) => (
+              {currentPlaylist?.videos.map((video, index) => (
                 <div
                   key={video._id}
                   onMouseEnter={() => setHoveredVideo(video._id)}
@@ -239,7 +250,7 @@ const PlaylistDetails = () => {
                   >
                     <div className="relative w-40 sm:w-60 aspect-video rounded-lg overflow-hidden shrink-0 bg-gray-100">
                       <img
-                        src={video.thumbnail.url}
+                        src={video.thumbnail?.url}
                         className="w-full h-full object-cover"
                         alt={video.title}
                       />
@@ -285,6 +296,22 @@ const PlaylistDetails = () => {
           )}
         </div>
       </div>
+
+      <EditPlaylistModal
+        open={editOpen}
+        onClose={() => setEditOpen(false)}
+        playlist={currentPlaylist}
+        onUpdated={(updated) =>
+          dispatch(setCurrentPlaylist({ ...currentPlaylist, ...updated }))
+        }
+      />
+
+      <DeleteConfirmModel
+        open={deleteOpen}
+        onClose={() => setDeleteOpen(false)}
+        playlist={currentPlaylist}
+        onDeleted={() => navigate(-1)}
+      />
     </div>
   );
 };
