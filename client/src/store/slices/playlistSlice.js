@@ -38,6 +38,10 @@ const playlistSlice = createSlice({
       state.currentPlaylist = action.payload;
     },
 
+    clearCurrentPlaylist: (state) => {
+      state.currentPlaylist = null;
+    },
+
     openCreatePlaylistModal: (state) => {
       state.isCreateModalOpen = true;
     },
