@@ -1,6 +1,23 @@
 import { Link } from "react-router-dom";
+import { MoreVertical } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
 
 const VideoCard = ({ video }) => {
+  const [showMenu, setShowMenu] = useState(false);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    const handleOutsideClick = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setShowMenu(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+
+    return () =>
+      document.removeEventListener("mousedown", handleOutsideClick);
+  }, []);
 
   const timeAgo = (date) => {
     const now = new Date();
@@ -27,11 +44,11 @@ const VideoCard = ({ video }) => {
   };
 
   return (
-    <Link to={`/watch/${video?._id}`} className="group">
+    <Link to={`/watch/${video?._id}`} className="group block">
       {/* Thumbnail */}
       <div className="relative overflow-hidden rounded-xl">
         <img
-          src={video?.thumbnail.url}
+          src={video?.thumbnail?.url}
           alt={video?.title}
           className="aspect-video w-full object-cover transition duration-300 group-hover:scale-105"
         />
@@ -44,17 +61,51 @@ const VideoCard = ({ video }) => {
       {/* Details */}
       <div className="flex gap-3 mt-3">
         <img
-          src={video?.owner.avatar.url}
-          alt={video?.owner.username}
+          src={video?.owner?.avatar?.url}
+          alt={video?.owner?.username}
           className="w-10 h-10 rounded-full object-cover"
         />
 
         <div className="flex-1">
-          <h2 className="font-semibold text-gray-900 line-clamp-2">
-            {video?.title}
-          </h2>
+          <div className="flex justify-between items-start">
+            <h2 className="font-semibold text-gray-900 line-clamp-2 pr-2">
+              {video?.title}
+            </h2>
 
-          <p className="text-sm text-gray-600 mt-1">{video?.owner.username}</p>
+            {/* Three Dot Menu */}
+            <div
+              className="relative text-black "
+              ref={menuRef}
+              onClick={(e) => e.preventDefault()}
+            >
+              <button
+                onClick={() => setShowMenu(!showMenu)}
+                className="p-1 rounded-full hover:bg-gray-100 cursor-pointer"
+              >
+                <MoreVertical size={18} />
+              </button>
+
+              {showMenu && (
+                <div className="absolute right-0 top-8 w-52 bg-white rounded-xl shadow-lg border py-2 z-50">
+                  <button className="w-full text-left px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                    Add to Playlist
+                  </button>
+
+                  <button className="w-full text-left px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                    Share
+                  </button>
+
+                  <button className="w-full text-left px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                    Save for Later
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <p className="text-sm text-gray-600 mt-1">
+            {video?.owner?.username}
+          </p>
 
           <p className="text-sm text-gray-500">
             {video?.views} views • {timeAgo(video?.createdAt)}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { ThumbsUp, Share2, Bell, Heart, Tv } from "lucide-react";
+import { ThumbsUp, Share2, Bell, Heart, Tv, Save, Bookmark, Plus } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { getVideoById } from "../services/Video.service";
 import { setCurrentVideo } from "../store/slices/videoSlice";
@@ -142,10 +142,18 @@ const VideoPlayer = () => {
 
                 {currentVideo.likesCount}
               </button>
+
               <button className="flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 transition-colors px-4 py-2 rounded-full text-sm font-medium cursor-pointer ">
                 <Share2 size={16} />
                 Share
               </button>
+
+              <button className="flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 transition-colors px-4 py-2 rounded-full text-sm font-medium cursor-pointer ">
+                <Plus size={17} />
+                Playlist
+              </button>
+              
+
 
               {isOwnChannel ? (
                 <Link
