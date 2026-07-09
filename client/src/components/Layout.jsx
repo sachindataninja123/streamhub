@@ -7,6 +7,7 @@ import { getCurrentUser } from "../services/auth.service";
 import { logout, setLoading, setUser } from "../store/slices/authSlice";
 import { useState } from "react";
 import CreateTweetModal from "./CreateTweetModal";
+import CreatePlaylistModal from "./CreatePlaylistModal";
 
 const Layout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -31,7 +32,8 @@ const Layout = () => {
   return (
     <div className="flex flex-col min-h-screen">
       <CreateTweetModal />
-      
+      <CreatePlaylistModal />
+
       <Navbar onToggleSidebar={() => setSidebarOpen((p) => !p)} />
       <div className="flex flex-1">
         <Sidebar isOpen={sidebarOpen} />

@@ -1,6 +1,5 @@
 import React from "react";
 import { Routes, Route } from "react-router-dom";
-import Playlist from "./pages/Playlist";
 import LikedVideos from "./pages/LikedVideos";
 import Profile from "./pages/Profile";
 import Upload from "./pages/Upload";
@@ -18,6 +17,8 @@ import History from "./pages/History";
 import Subscriptions from "./pages/Subscriptions";
 import Community from "./pages/Community";
 import MyPostsPage from "./pages/MyPostPage";
+import MyPlaylists from "./pages/MyPlaylists";
+import PlaylistDetails from "./pages/PlaylistDetails";
 
 const App = () => {
   return (
@@ -37,7 +38,7 @@ const App = () => {
           <Route path="/profile/:userId" element={<Profile />} />
           <Route path="/edit-profile" element={<EditProfile />} />
           <Route path="/liked" element={<LikedVideos />} />
-          <Route path="/playlist" element={<Playlist />} />
+          <Route path="/playlist" element={<MyPlaylists />} />
           <Route path="/community" element={<Community />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/watch/:videoId" element={<VideoPlayer />} />
@@ -46,7 +47,11 @@ const App = () => {
           <Route path="/videos/:videoId/edit" element={<EditVideo />} />
           <Route path="/history" element={<History />} />
           <Route path="/subscriptions" element={<Subscriptions />} />
-          <Route path="/my-posts" element={<MyPostsPage />} />{" "}
+          <Route path="/my-posts" element={<MyPostsPage />} />
+          <Route
+            path="/playlist/:playlistId"
+            element={<PlaylistDetails />}
+          />{" "}
         </Route>
       </Route>
     </Routes>

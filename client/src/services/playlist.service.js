@@ -1,9 +1,9 @@
 import api from "./api";
 
 // Create Playlist
-export const createPlayList = async (data) => {
+export const createPlaylist = async (data) => {
   try {
-    const res = await api.post("/playlist/create", data);
+    const res = await api.post("/playlists/create", data);
 
     return res.data;
   } catch (error) {
@@ -15,7 +15,7 @@ export const createPlayList = async (data) => {
 // Get User Playlists
 export const getUserPlaylists = async (userId) => {
   try {
-    const res = await api.get(`/playlist/user/${userId}`);
+    const res = await api.get(`/playlists/user/${userId}`);
 
     return res.data;
   } catch (error) {
@@ -28,7 +28,7 @@ export const getUserPlaylists = async (userId) => {
 // Get Playlist By Id
 export const getPlaylistById = async (playlistId) => {
   try {
-    const res = await api.get(`/playlist/${playlistId}`);
+    const res = await api.get(`/playlists/${playlistId}`);
 
     return res.data;
   } catch (error) {
@@ -41,7 +41,7 @@ export const getPlaylistById = async (playlistId) => {
 // Update Playlist
 export const updatePlaylist = async (playlistId, data) => {
   try {
-    const res = await api.patch(`/playlist/update/${playlistId}`, data);
+    const res = await api.patch(`/playlists/update/${playlistId}`, data);
 
     return res.data;
   } catch (error) {
@@ -54,7 +54,7 @@ export const updatePlaylist = async (playlistId, data) => {
 // Delete Playlist
 export const deletePlaylist = async (playlistId) => {
   try {
-    const res = await api.delete(`/playlist/delete/${playlistId}`);
+    const res = await api.delete(`/playlists/delete/${playlistId}`);
 
     return res.data;
   } catch (error) {
@@ -67,7 +67,7 @@ export const deletePlaylist = async (playlistId) => {
 // Add Video
 export const addVideoToPlaylist = async (playlistId, videoId) => {
   try {
-    const res = await api.patch(`/playlist/add/${videoId}/${playlistId}`);
+    const res = await api.patch(`/playlists/add/${videoId}/${playlistId}`);
 
     return res.data;
   } catch (error) {
@@ -80,7 +80,7 @@ export const addVideoToPlaylist = async (playlistId, videoId) => {
 // Remove Video
 export const removeVideoFromPlaylist = async (playlistId, videoId) => {
   try {
-    const res = await api.patch(`/playlist/remove/${videoId}/${playlistId}`);
+    const res = await api.patch(`/playlists/remove/${videoId}/${playlistId}`);
 
     return res.data;
   } catch (error) {

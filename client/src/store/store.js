@@ -3,6 +3,7 @@ import authReducer from "./slices/authSlice";
 import videoReducer from "./slices/videoSlice";
 import commentReducer from "./slices/commentSlice";
 import tweetReducer from "./slices/tweetSlice";
+import playlistReducer from "./slices/playlistSlice"
 
 const store = configureStore({
   reducer: {
@@ -10,6 +11,7 @@ const store = configureStore({
     video: videoReducer,
     comment: commentReducer,
     tweet: tweetReducer,
+    playlist : playlistReducer,
   },
 });
 
