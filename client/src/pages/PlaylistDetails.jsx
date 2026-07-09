@@ -1,8 +1,18 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { Calendar, Eye, PlaySquare, Edit, Trash2, PlayCircle } from "lucide-react";
+import {
+  Calendar,
+  Eye,
+  PlaySquare,
+  Edit,
+  Trash2,
+  PlayCircle,
+} from "lucide-react";
 
-import { getPlaylistById } from "../services/playlist.service";
+import {
+  getPlaylistById,
+  removeVideoFromPlaylist,
+} from "../services/playlist.service";
 import { useDispatch, useSelector } from "react-redux";
 import { setCurrentPlaylist } from "../store/slices/playlistSlice";
 
@@ -29,6 +39,24 @@ const PlaylistDetails = () => {
       console.log(error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleVideoRemove = async (videoId) => {
+    try {
+      await removeVideoFromPlaylist(playlistId, videoId);
+
+      dispatch(
+        setCurrentPlaylist({
+          ...currentPlaylist,
+          videos: currentPlaylist.videos.filter(
+            (video) => video._id !== videoId,
+          ),
+          totalVideos: currentPlaylist.totalVideos - 1,
+        }),
+      );
+    } catch (error) {
+      console.log(error);
     }
   };
 
@@ -63,7 +91,7 @@ const PlaylistDetails = () => {
               />
             ) : (
               <div className="flex justify-center items-center h-full text-gray-500">
-              <PlaySquare size={30} />
+                <PlaySquare size={30} />
               </div>
             )}
           </div>
@@ -134,27 +162,37 @@ const PlaylistDetails = () => {
           ) : (
             <div className="space-y-4">
               {currentPlaylist.videos.map((video) => (
-                <Link
+                <div
                   key={video._id}
-                  to={`/watch/${video._id}`}
-                  className="flex gap-4 border rounded-xl p-3 hover:bg-gray-50 transition"
+                  className="flex gap-4 border rounded-xl p-3 hover:bg-gray-50"
                 >
-                  <img
-                    src={video.thumbnail.url}
-                    alt={video.title}
-                    className="w-60 aspect-video rounded-lg object-cover"
-                  />
+                  <Link
+                    to={`/watch/${video._id}`}
+                    className="flex gap-4 flex-1"
+                  >
+                    <img
+                      src={video.thumbnail.url}
+                      className="w-60 aspect-video rounded-lg object-cover"
+                    />
 
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-lg">{video.title}</h3>
+                    <div className="flex-1">
+                      <h3 className="font-semibold">{video.title}</h3>
+                      <p className="text-md text-gray-500">
+                        {video.owner.username}
+                      </p>
+                      <p className="text-sm text-gray-500">
+                        {video.views} views
+                      </p>
+                    </div>
+                  </Link>
 
-                    <p className="text-gray-500 mt-2">{video.owner.username}</p>
-
-                    <p className="text-sm text-gray-400 mt-2">
-                      {video.views} views
-                    </p>
-                  </div>
-                </Link>
+                  <button
+                    onClick={() => handleVideoRemove(video._id)}
+                    className="self-center p-2 rounded-full hover:bg-red-100 text-red-600 cursor-pointer"
+                  >
+                    <Trash2 size={20} />
+                  </button>
+                </div>
               ))}
             </div>
           )}

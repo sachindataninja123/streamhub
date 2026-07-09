@@ -180,6 +180,7 @@ const getUserPlaylists = asyncHandler(async (req, res) => {
         pipeline: [
           {
             $project: {
+              _id: 1,
               title: 1,
               thumbnail: 1,
               duration: 1,
@@ -221,6 +222,7 @@ const getUserPlaylists = asyncHandler(async (req, res) => {
         name: 1,
         description: 1,
         owner: 1,
+        videos: 1,
         totalVideos: 1,
         totalViews: 1,
         thumbnail: 1,
