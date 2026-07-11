@@ -32,33 +32,36 @@ const VideoCard = ({ video }) => {
     <div className="group">
       {/* Thumbnail */}
       <Link to={`/watch/${video?._id}`} className="block">
-        <div className="relative aspect-video rounded-xl overflow-hidden bg-gray-100">
-          <img
-            src={video?.thumbnail?.url}
-            alt={video?.title}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-          />
-          <span className="absolute bottom-2 right-2 bg-black/80 text-white text-xs font-medium px-1.5 py-0.5 rounded">
-            {video?.duration}
-          </span>
+        <div className="relative aspect-video rounded-xl overflow-hidden bg-gray-100 ring-1 ring-black/5">
+          {video?.thumbnail?.url ? (
+            <img
+              src={video.thumbnail.url}
+              alt={video?.title}
+              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          ) : (
+            <div className="w-full h-full animate-pulse bg-gray-200" />
+          )}
+          {video?.duration && (
+            <span className="absolute bottom-2 right-2 bg-black/80 backdrop-blur-sm text-white text-xs font-medium px-1.5 py-0.5 rounded">
+              {video.duration}
+            </span>
+          )}
         </div>
       </Link>
 
       {/* Details */}
       <div className="flex gap-2.5 mt-3">
         {/* Avatar */}
-        <Link
-          to={`/channel/${video?.owner?.username}`}
-          className="shrink-0"
-        >
+        <Link to={`/channel/${video?.owner?.username}`} className="shrink-0">
           {video?.owner?.avatar?.url ? (
             <img
               src={video.owner.avatar.url}
               alt=""
-              className="w-8 h-8 rounded-full object-cover"
+              className="w-9 h-9 rounded-full object-cover ring-1 ring-black/5"
             />
           ) : (
-            <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-red-600 text-xs font-semibold">
+            <div className="w-9 h-9 rounded-full bg-red-100 flex items-center justify-center text-red-600 text-xs font-semibold">
               {video?.owner?.username?.[0]?.toUpperCase()}
             </div>
           )}
@@ -66,8 +69,8 @@ const VideoCard = ({ video }) => {
 
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-1">
-            <Link to={`/watch/${video?._id}`}>
-              <h3 className="text-sm font-medium text-gray-900 line-clamp-2 leading-snug">
+            <Link to={`/watch/${video?._id}`} className="min-w-0">
+              <h3 className="text-sm font-medium text-gray-900 line-clamp-2 leading-snug group-hover:text-gray-700 transition-colors">
                 {video?.title}
               </h3>
             </Link>
@@ -79,13 +82,14 @@ const VideoCard = ({ video }) => {
                   e.preventDefault();
                   setShowMenu((p) => !p);
                 }}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-gray-900 hover:bg-gray-100 opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
+                aria-label="More options"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-gray-900 hover:bg-gray-100 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all cursor-pointer"
               >
-                <MoreVertical size={20} />
+                <MoreVertical size={18} />
               </button>
 
               {showMenu && (
-                <div className="absolute right-0 top-8 w-44 bg-white border border-gray-200 rounded-xl shadow-lg py-1 z-50">
+                <div className="absolute right-0 top-9 w-48 bg-white border border-gray-200 rounded-xl shadow-lg py-1 z-50 animate-in fade-in zoom-in-95 duration-100">
                   {[
                     {
                       icon: <ListPlus size={15} />,
@@ -120,12 +124,12 @@ const VideoCard = ({ video }) => {
           </div>
 
           <Link to={`/channel/${video?.owner?.username}`}>
-            <p className="text-xs text-gray-500 mt-1 hover:text-gray-700">
+            <p className="text-xs text-gray-500 mt-1 hover:text-gray-700 truncate">
               {video?.owner?.username}
             </p>
           </Link>
           <p className="text-xs text-gray-400">
-            {video?.views?.toLocaleString()} views · {timeAgo(video?.createdAt)}
+            {video?.views?.toLocaleString() ?? 0} views · {timeAgo(video?.createdAt)}
           </p>
         </div>
       </div>

@@ -39,7 +39,7 @@ const PlaylistDetails = () => {
     try {
       const res = await getPlaylistById(playlistId);
 
-      console.log(res.data)
+      console.log(res.data);
 
       dispatch(setCurrentPlaylist(res.data));
     } catch (error) {
@@ -182,11 +182,14 @@ const PlaylistDetails = () => {
             <div className="flex items-center gap-2.5">
               <Calendar size={16} className="text-violet-500" />
               Created{" "}
-              {new Date(currentPlaylist?.createdAt).toLocaleDateString("en-US", {
-                month: "short",
-                day: "numeric",
-                year: "numeric",
-              })}
+              {new Date(currentPlaylist?.createdAt).toLocaleDateString(
+                "en-US",
+                {
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                },
+              )}
             </div>
           </div>
 
