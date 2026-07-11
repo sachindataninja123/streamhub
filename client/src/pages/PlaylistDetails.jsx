@@ -39,6 +39,8 @@ const PlaylistDetails = () => {
     try {
       const res = await getPlaylistById(playlistId);
 
+      console.log(res.data)
+
       dispatch(setCurrentPlaylist(res.data));
     } catch (error) {
       console.log(error);

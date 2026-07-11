@@ -359,36 +359,140 @@ const updatePlaylist = asyncHandler(async (req, res) => {
   const { name, description } = req.body;
 
   if (!mongoose.Types.ObjectId.isValid(playlistId)) {
-    throw new ApiError(400, "PlayListId is not valid!");
+    throw new ApiError(400, "Playlist Id is invalid!");
   }
 
   if (!name || !description) {
-    throw new ApiError(400, "Name and description for required!");
+    throw new ApiError(400, "Name and description are required!");
   }
 
-  const playList = await PlayList.findById(playlistId);
-  if (!playList) {
+  const playlist = await PlayList.findById(playlistId);
+
+  if (!playlist) {
     throw new ApiError(404, "Playlist not found!");
   }
 
-  if (playList.owner.toString() !== req.user._id.toString()) {
+  if (playlist.owner.toString() !== req.user._id.toString()) {
     throw new ApiError(403, "You are not allowed to update this playlist!");
   }
 
-  const updatedPlayList = await PlayList.findByIdAndUpdate(
+  await PlayList.findByIdAndUpdate(
     playlistId,
     {
-      $set: { name, description },
+      $set: {
+        name,
+        description,
+      },
     },
     {
       new: true,
     }
   );
 
+  const updatedPlaylist = await PlayList.aggregate([
+    {
+      $match: {
+        _id: new mongoose.Types.ObjectId(playlistId),
+      },
+    },
+
+    {
+      $lookup: {
+        from: "videos",
+        localField: "videos",
+        foreignField: "_id",
+        as: "videos",
+        pipeline: [
+          {
+            $lookup: {
+              from: "users",
+              localField: "owner",
+              foreignField: "_id",
+              as: "owner",
+              pipeline: [
+                {
+                  $project: {
+                    username: 1,
+                    avatar: 1,
+                  },
+                },
+              ],
+            },
+          },
+          {
+            $addFields: {
+              owner: {
+                $first: "$owner",
+              },
+            },
+          },
+          {
+            $project: {
+              title: 1,
+              thumbnail: 1,
+              duration: 1,
+              views: 1,
+              owner: 1,
+              createdAt: 1,
+            },
+          },
+        ],
+      },
+    },
+
+    {
+      $lookup: {
+        from: "users",
+        localField: "owner",
+        foreignField: "_id",
+        as: "owner",
+        pipeline: [
+          {
+            $project: {
+              username: 1,
+              avatar: 1,
+            },
+          },
+        ],
+      },
+    },
+
+    {
+      $addFields: {
+        owner: {
+          $first: "$owner",
+        },
+        totalVideos: {
+          $size: "$videos",
+        },
+        totalViews: {
+          $sum: "$videos.views",
+        },
+        thumbnail: {
+          $first: "$videos.thumbnail",
+        },
+      },
+    },
+
+    {
+      $project: {
+        name: 1,
+        description: 1,
+        videos: 1,
+        owner: 1,
+        totalVideos: 1,
+        totalViews: 1,
+        thumbnail: 1,
+        createdAt: 1,
+        updatedAt: 1,
+      },
+    },
+  ]);
+
   return res
     .status(200)
     .json(
-      new ApiResponse(200, updatedPlayList, "Playlist updated successfully!")
+      new ApiResponse(200, updatedPlaylist[0], "Playlist updated successfully!")
     );
 });
 
