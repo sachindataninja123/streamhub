@@ -28,6 +28,25 @@ const VideoCard = ({ video }) => {
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
+  const handleShare = async () => {
+    const url = `${window.location.origin}/watch/${video._id}`;
+
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: video.title,
+          text: `Watch "${video.title}" on StreamHub`,
+          url,
+        });
+      } else {
+        await navigator.clipboard.writeText(url);
+        alert("Link copied to clipboard!");
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
   return (
     <div className="group">
       {/* Thumbnail */}
@@ -102,7 +121,10 @@ const VideoCard = ({ video }) => {
                     {
                       icon: <Share2 size={15} />,
                       label: "Share",
-                      action: () => setShowMenu(false),
+                      action: () => {
+                        handleShare();
+                        setShowMenu(false);
+                      },
                     },
                     {
                       icon: <Bookmark size={15} />,
@@ -129,7 +151,8 @@ const VideoCard = ({ video }) => {
             </p>
           </Link>
           <p className="text-xs text-gray-400">
-            {video?.views?.toLocaleString() ?? 0} views · {timeAgo(video?.createdAt)}
+            {video?.views?.toLocaleString() ?? 0} views ·{" "}
+            {timeAgo(video?.createdAt)}
           </p>
         </div>
       </div>

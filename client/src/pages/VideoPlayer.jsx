@@ -92,6 +92,25 @@ const VideoPlayer = () => {
     }
   };
 
+  const handleShare = async () => {
+    const url = `${window.location.origin}/watch/${currentVideo._id}`;
+
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: currentVideo.title,
+          text: `Watch "${currentVideo.title}" on StreamHub`,
+          url,
+        });
+      } else {
+        await navigator.clipboard.writeText(url);
+        alert("Link copied to clipboard!");
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
   const suggestedVideos = videos.filter((v) => v._id !== currentVideo._id);
 
   return (
@@ -153,7 +172,10 @@ const VideoPlayer = () => {
                 {currentVideo.likesCount}
               </button>
 
-              <button className="flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 transition-colors px-4 py-2 rounded-full text-sm font-medium cursor-pointer ">
+              <button
+                onClick={handleShare}
+                className="flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 transition-colors px-4 py-2 rounded-full text-sm font-medium cursor-pointer "
+              >
                 <Share2 size={16} />
                 Share
               </button>
