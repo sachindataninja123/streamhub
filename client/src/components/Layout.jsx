@@ -11,7 +11,11 @@ import CreatePlaylistModal from "./CreatePlaylistModal";
 import AddToPlaylistModal from "./AddToPlaylistModel";
 import socket from "../socket/socket";
 import { useSelector } from "react-redux";
-import { addNotification } from "../store/slices/notificationSlice";
+import {
+  addNotification,
+  setNotifications,
+} from "../store/slices/notificationSlice";
+import { getAllNotifications } from "../services/notification.service";
 
 const Layout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -35,52 +39,22 @@ const Layout = () => {
     fetchUser();
   }, [dispatch]);
 
-  // useEffect(() => {
-
-  //   if (!user?._id) return;
-
-  //   socket.connect();
-
-  //   const handleConnect = () => {
-  //     console.log("Socket Connected:", socket.id);
-
-  //     console.log("Connected?", socket.connected);
-  //     console.log("Socket ID:", socket.id);
-
-  //     socket.emit("join", user._id);
-
-  //     console.log("Join emitted:", user._id);
-  //   };
-
-  //   socket.on("connect", handleConnect);
-  //   socket.on("notification", (notification) => {
-  //     console.log("New Notification:", notification);
-  //     dispatch(addNotification(notification));
-  //   });
-
-  //   return () => {
-  //     socket.off("connect", handleConnect);
-  //     socket.off("notification");
-  //     socket.disconnect();
-  //   };
-  // }, [user]);
-
   useEffect(() => {
     if (!user?._id) return;
 
     socket.connect();
 
     const handleConnect = () => {
-      console.log("Socket Connected:", socket.id);
+      // console.log("Socket Connected:", socket.id);
 
       socket.emit("join", user._id);
     };
 
     const handleNotification = (notification) => {
-      console.log("New Notification:", notification);
-      console.log("Listener instance:", Math.random());
+      // console.log("New Notification:", notification);
+      // console.log("Listener instance:", Math.random());
 
-      console.log("Recieved notification: ", notification._id);
+      // console.log("Recieved notification: ", notification._id);
       dispatch(addNotification(notification));
     };
 
@@ -92,6 +66,22 @@ const Layout = () => {
       socket.off("notification", handleNotification);
       socket.disconnect();
     };
+  }, [user?._id, dispatch]);
+
+  useEffect(() => {
+    if (!user?._id) return;
+
+    const loadNotifications = async () => {
+      const res = await getAllNotifications();
+
+      // console.log(res.data);
+
+      if (res?.data) {
+        dispatch(setNotifications(res.data));
+      }
+    };
+
+    loadNotifications();
   }, [user?._id, dispatch]);
 
   return (

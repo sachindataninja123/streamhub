@@ -6,31 +6,43 @@ import {
   Upload,
   PencilLine,
   Menu,
-  LogIn,
   LogOut,
   Settings,
-  Mic,
+  X,
 } from "lucide-react";
 import { useSelector, useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
+import {formatDistanceToNow} from "date-fns";
 import { logout } from "../store/slices/authSlice";
 import { logoutUser } from "../services/auth.service";
 import { openCreateModal } from "../store/slices/tweetSlice";
+import {
+  markNotificationAsRead,
+  markAllNotificationRead,
+  deleteNotification,
+} from "../services/notification.service";
+import {
+  markAllRead,
+  markOneRead,
+  removeNotification,
+} from "../store/slices/notificationSlice";
 
 const Navbar = ({ onToggleSidebar }) => {
   const { user } = useSelector((state) => state.auth);
-
-  const { unreadCount } = useSelector((state) => state.notification);
+  const { unreadCount, notifications } = useSelector(
+    (state) => state.notification
+  );
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const [createOpen, setCreateOpen] = useState(false);
-
   const [profileOpen, setProfileOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
 
   const createRef = useRef(null);
   const profileRef = useRef(null);
+  const notifRef = useRef(null);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -38,6 +50,8 @@ const Navbar = ({ onToggleSidebar }) => {
         setCreateOpen(false);
       if (profileRef.current && !profileRef.current.contains(e.target))
         setProfileOpen(false);
+      if (notifRef.current && !notifRef.current.contains(e.target))
+        setNotifOpen(false);
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
@@ -47,6 +61,32 @@ const Navbar = ({ onToggleSidebar }) => {
     await logoutUser();
     dispatch(logout());
     navigate("/login");
+  };
+
+  const handleBellClick = () => {
+    setNotifOpen((p) => !p);
+    setCreateOpen(false);
+    setProfileOpen(false);
+  };
+
+  const handleMarkAllRead = async () => {
+    dispatch(markAllRead()); // optimistic update
+    await markAllNotificationRead();
+  };
+
+  const handleNotificationClick = async (notif) => {
+    if (!notif.isRead) {
+      dispatch(markOneRead(notif._id)); // optimistic update
+      await markNotificationAsRead(notif._id);
+    }
+    setNotifOpen(false);
+    if (notif.video?._id) navigate(`/watch/${notif.video._id}`);
+  };
+
+  const handleDelete = async (e, notificationId) => {
+    e.stopPropagation(); // don't trigger the item click navigation
+    dispatch(removeNotification(notificationId)); // optimistic update
+    await deleteNotification(notificationId);
   };
 
   return (
@@ -92,6 +132,7 @@ const Navbar = ({ onToggleSidebar }) => {
             onClick={() => {
               setCreateOpen((p) => !p);
               setProfileOpen(false);
+              setNotifOpen(false);
             }}
             className="flex items-center gap-1.5 h-9 px-3 border border-gray-400 rounded-full text-sm font-medium hover:bg-gray-100 cursor-pointer transition-colors"
           >
@@ -120,15 +161,96 @@ const Navbar = ({ onToggleSidebar }) => {
           )}
         </div>
 
-        {/* Notification */}
-        <button className="relative w-10 h-10 flex items-center justify-center rounded-full cursor-pointer hover:bg-gray-100 transition-colors">
-          <Bell size={23} />
-          {unreadCount > 0 && (
-            <span className="absolute top-0.5 right-1.5 bg-red-500 text-sm text-white w-4 h-4 flex items-center justify-center rounded-full">
-              {unreadCount}{" "}
-            </span>
+        {/* Notification dropdown */}
+        <div className="relative" ref={notifRef}>
+          <button
+            onClick={handleBellClick}
+            className="relative w-10 h-10 flex items-center justify-center rounded-full cursor-pointer hover:bg-gray-100 transition-colors"
+          >
+            <Bell size={23} />
+            {unreadCount > 0 && (
+              <span className="absolute top-0.5 right-1.5 bg-red-500 text-sm text-white w-4 h-4 flex items-center justify-center rounded-full">
+                {unreadCount}
+              </span>
+            )}
+          </button>
+
+          {notifOpen && (
+            <div className="absolute right-0 mt-2 w-80 max-h-[28rem] overflow-y-auto bg-white rounded-xl border border-gray-200 shadow-lg z-50">
+              <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
+                <span className="font-semibold text-sm">Notifications</span>
+                {unreadCount > 0 && (
+                  <button
+                    onClick={handleMarkAllRead}
+                    className="text-xs text-blue-600 hover:underline cursor-pointer"
+                  >
+                    Mark all as read
+                  </button>
+                )}
+              </div>
+
+              {notifications.length === 0 ? (
+                <div className="px-4 py-8 text-center text-sm text-gray-500">
+                  No notifications yet
+                </div>
+              ) : (
+                notifications.map((notif) => (
+                  <div
+                    key={notif._id}
+                    onClick={() => handleNotificationClick(notif)}
+                    className={`group flex items-start gap-3 w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors border-b border-gray-50 last:border-b-0 cursor-pointer ${
+                      !notif.isRead ? "bg-blue-50/50" : ""
+                    }`}
+                  >
+                    <div className="w-9 h-9 rounded-full overflow-hidden shrink-0 bg-gray-200">
+                      {notif.sender?.avatar?.url ? (
+                        <img
+                          src={notif.sender.avatar.url}
+                          alt=""
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-xs font-semibold text-gray-500">
+                          {notif.sender?.username?.[0]?.toUpperCase()}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm text-gray-800 line-clamp-2">
+                        {notif.message}
+                      </p>
+                      <p className="text-xs text-gray-400 mt-0.5">
+                        {formatDistanceToNow(new Date(notif.createdAt), {
+                          addSuffix: true,
+                        })}
+                      </p>
+                    </div>
+
+                    {notif.video?.thumbnail?.url && (
+                      <img
+                        src={notif.video.thumbnail.url}
+                        alt=""
+                        className="w-14 h-9 object-cover rounded shrink-0"
+                      />
+                    )}
+
+                    <button
+                      onClick={(e) => handleDelete(e, notif._id)}
+                      className="opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded-full hover:bg-gray-200 shrink-0 cursor-pointer"
+                    >
+                      <X size={14} className="text-gray-400" />
+                    </button>
+
+                    {!notif.isRead && (
+                      <span className="w-2 h-2 rounded-full bg-blue-500 mt-1.5 shrink-0" />
+                    )}
+                  </div>
+                ))
+              )}
+            </div>
           )}
-        </button>
+        </div>
 
         {/* Profile dropdown */}
         <div className="relative" ref={profileRef}>
@@ -136,6 +258,7 @@ const Navbar = ({ onToggleSidebar }) => {
             onClick={() => {
               setProfileOpen((p) => !p);
               setCreateOpen(false);
+              setNotifOpen(false);
             }}
             className="w-11 h-11 rounded-full border border-red-600 overflow-hidden shrink-0 cursor-pointer"
           >
@@ -154,7 +277,6 @@ const Navbar = ({ onToggleSidebar }) => {
 
           {profileOpen && (
             <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl border border-gray-200 shadow-lg overflow-hidden z-50">
-              {/* User info */}
               <div className="px-4 py-3 border-b border-gray-100 flex gap-3 items-center">
                 <div className="w-10 h-10 rounded-full overflow-hidden shrink-0">
                   {user?.avatar?.url ? (
@@ -179,7 +301,6 @@ const Navbar = ({ onToggleSidebar }) => {
                 </div>
               </div>
 
-              {/* Menu items */}
               <div className="py-1">
                 <Link
                   to={`/channel/${user?.username}`}
