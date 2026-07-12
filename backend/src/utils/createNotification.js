@@ -24,7 +24,7 @@ export const createNotification = async ({
     playlist,
   });
 
-  console.log("Sending notification:", notification._id);
+//   console.log("Sending notification:", notification._id);
 
   const populatedNotification = await Notification.findById(notification._id)
     .populate("sender", "username avatar")
@@ -34,8 +34,8 @@ export const createNotification = async ({
 
   const socketId = onlineUsers.get(recipient.toString());
 
-  console.log("Recipient:", recipient.toString());
-  console.log("Socket ID:", socketId);
+//   console.log("Recipient:", recipient.toString());
+//   console.log("Socket ID:", socketId);
 
   if (socketId) {
     io.to(socketId).emit("notification", populatedNotification);

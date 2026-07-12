@@ -14,14 +14,14 @@ export const initializeSocket = (server) => {
   });
 
   io.on("connection", (socket) => {
-    console.log("Socket Connected:", socket.id);
+    // console.log("Socket Connected:", socket.id);
 
     socket.on("join", (userId) => {
       onlineUsers.set(userId.toString(), socket.id);
 
-      console.log(`${userId} joined`);
+      //   console.log(`${userId} joined`);
 
-      console.log("Online Users:", [...onlineUsers.entries()]);
+      //   console.log("Online Users:", [...onlineUsers.entries()]);
     });
 
     socket.on("disconnect", () => {
@@ -32,7 +32,7 @@ export const initializeSocket = (server) => {
         }
       }
 
-      console.log("Disconnected:", socket.id);
+      //   console.log("Disconnected:", socket.id);
     });
   });
 };

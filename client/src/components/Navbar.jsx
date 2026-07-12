@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { useSelector, useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
-import {formatDistanceToNow} from "date-fns";
+import { formatDistanceToNow } from "date-fns";
 import { logout } from "../store/slices/authSlice";
 import { logoutUser } from "../services/auth.service";
 import { openCreateModal } from "../store/slices/tweetSlice";
@@ -30,7 +30,7 @@ import {
 const Navbar = ({ onToggleSidebar }) => {
   const { user } = useSelector((state) => state.auth);
   const { unreadCount, notifications } = useSelector(
-    (state) => state.notification
+    (state) => state.notification,
   );
 
   const dispatch = useDispatch();
@@ -176,7 +176,7 @@ const Navbar = ({ onToggleSidebar }) => {
           </button>
 
           {notifOpen && (
-            <div className="absolute right-0 mt-2 w-80 max-h-[28rem] overflow-y-auto bg-white rounded-xl border border-gray-200 shadow-lg z-50">
+            <div className="absolute right-0 mt-2 w-80 max-h-112 overflow-y-auto bg-white rounded-xl border border-gray-200 shadow-lg z-50">
               <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
                 <span className="font-semibold text-sm">Notifications</span>
                 {unreadCount > 0 && (
