@@ -9,11 +9,14 @@ import { useState } from "react";
 import CreateTweetModal from "./CreateTweetModal";
 import CreatePlaylistModal from "./CreatePlaylistModal";
 import AddToPlaylistModal from "./AddToPlaylistModel";
+import socket from "../socket/socket";
+import { useSelector } from "react-redux";
 
 const Layout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   const dispatch = useDispatch();
+  const { user } = useSelector((state) => state.auth);
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -30,6 +33,36 @@ const Layout = () => {
 
     fetchUser();
   }, [dispatch]);
+
+  useEffect(() => {
+    if (!user?._id) return;
+
+    socket.connect();
+
+    const handleConnect = () => {
+      console.log("Socket Connected:", socket.id);
+
+      console.log("Connected?", socket.connected);
+      console.log("Socket ID:", socket.id);
+
+      socket.emit("join", user._id);
+
+      console.log("Join emitted:", user._id);
+    };
+
+    socket.on("connect", handleConnect);
+
+    socket.on("notification", (notification) => {
+      console.log("New Notification:", notification);
+    });
+
+    return () => {
+      socket.off("connect", handleConnect);
+      socket.off("notification");
+      socket.disconnect();
+    };
+  }, [user]);
+
   return (
     <div className="flex flex-col min-h-screen">
       <CreateTweetModal />
