@@ -11,6 +11,7 @@ import CreatePlaylistModal from "./CreatePlaylistModal";
 import AddToPlaylistModal from "./AddToPlaylistModel";
 import socket from "../socket/socket";
 import { useSelector } from "react-redux";
+import { addNotification } from "../store/slices/notificationSlice";
 
 const Layout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -34,6 +35,36 @@ const Layout = () => {
     fetchUser();
   }, [dispatch]);
 
+  // useEffect(() => {
+
+  //   if (!user?._id) return;
+
+  //   socket.connect();
+
+  //   const handleConnect = () => {
+  //     console.log("Socket Connected:", socket.id);
+
+  //     console.log("Connected?", socket.connected);
+  //     console.log("Socket ID:", socket.id);
+
+  //     socket.emit("join", user._id);
+
+  //     console.log("Join emitted:", user._id);
+  //   };
+
+  //   socket.on("connect", handleConnect);
+  //   socket.on("notification", (notification) => {
+  //     console.log("New Notification:", notification);
+  //     dispatch(addNotification(notification));
+  //   });
+
+  //   return () => {
+  //     socket.off("connect", handleConnect);
+  //     socket.off("notification");
+  //     socket.disconnect();
+  //   };
+  // }, [user]);
+
   useEffect(() => {
     if (!user?._id) return;
 
@@ -42,26 +73,26 @@ const Layout = () => {
     const handleConnect = () => {
       console.log("Socket Connected:", socket.id);
 
-      console.log("Connected?", socket.connected);
-      console.log("Socket ID:", socket.id);
-
       socket.emit("join", user._id);
+    };
 
-      console.log("Join emitted:", user._id);
+    const handleNotification = (notification) => {
+      console.log("New Notification:", notification);
+      console.log("Listener instance:", Math.random());
+
+      console.log("Recieved notification: ", notification._id);
+      dispatch(addNotification(notification));
     };
 
     socket.on("connect", handleConnect);
-
-    socket.on("notification", (notification) => {
-      console.log("New Notification:", notification);
-    });
+    socket.on("notification", handleNotification);
 
     return () => {
       socket.off("connect", handleConnect);
-      socket.off("notification");
+      socket.off("notification", handleNotification);
       socket.disconnect();
     };
-  }, [user]);
+  }, [user?._id, dispatch]);
 
   return (
     <div className="flex flex-col min-h-screen">
