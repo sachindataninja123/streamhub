@@ -48,6 +48,26 @@ const uploadVideoController = asyncHandler(async (req, res) => {
     owner: req.user?._id,
   });
 
+  // Find all subscribers of this channel
+  const subscribers = await Subscription.find({
+    channel: req.user._id,
+  }).select("subscriber");
+
+  // Notify all subscribers
+  if (subscribers.length > 0) {
+    await Promise.all(
+      subscribers.map((sub) =>
+        createNotification({
+          recipient: sub.subscriber,
+          sender: req.user._id,
+          type: "video",
+          message: `${req.user.username} uploaded a new video.`,
+          video: video._id,
+        })
+      )
+    );
+  }
+
   return res
     .status(201)
     .json(new ApiResponse(201, video, "Video Uploaded successfully"));

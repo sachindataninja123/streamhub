@@ -5,6 +5,7 @@ import { Video } from "../models/video.model.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import Comment from "../models/comment.model.js";
 import Like from "../models/like.model.js";
+import { createNotification } from "../utils/createNotification.js";
 
 const addCommentController = asyncHandler(async (req, res) => {
   const { videoId } = req.params;
@@ -28,6 +29,15 @@ const addCommentController = asyncHandler(async (req, res) => {
     content,
     video: videoId,
     owner: req.user._id,
+  });
+
+  await createNotification({
+    recipient: video.owner,
+    sender: req.user._id,
+    type: "comment",
+    message: `${req.user.username} commented on your video.`,
+    video: video._id,
+    comment: comment._id,
   });
 
   const populatedComment = await Comment.findById(comment._id).populate(

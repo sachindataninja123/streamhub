@@ -1,11 +1,11 @@
 import express from "express";
-import isAuth from "../middlewares/auth.middleware";
+import isAuth from "../middlewares/auth.middleware.js";
 import {
   deleteNotification,
   getNotifications,
   markAllNotificationAsRead,
   markNotificationAsRead,
-} from "../controllers/notification.controller";
+} from "../controllers/notification.controller.js";
 
 const notificationRouter = express.Router();
 

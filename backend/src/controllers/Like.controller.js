@@ -6,6 +6,7 @@ import Like from "../models/like.model.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import Comment from "../models/comment.model.js";
 import Tweet from "../models/tweet.model.js";
+import { createNotification } from "../utils/createNotification.js";
 
 const toggleVideoLike = asyncHandler(async (req, res) => {
   const { videoId } = req.params;
@@ -25,6 +26,14 @@ const toggleVideoLike = asyncHandler(async (req, res) => {
     await Like.findByIdAndDelete(like._id);
   } else {
     await Like.create({ video: videoId, likedBy: req.user._id });
+
+    await createNotification({
+      recipient: video.owner,
+      sender: req.user._id,
+      type: "like",
+      message: `${req.user.username} liked your video.`,
+      video: video._id,
+    });
   }
 
   return res
@@ -53,6 +62,14 @@ const toggleCommentLike = asyncHandler(async (req, res) => {
     await Like.findByIdAndDelete(likedComment._id);
   } else {
     await Like.create({ comment: commentId, likedBy: req.user._id });
+
+    await createNotification({
+      recipient: comment.owner,
+      sender: req.user._id,
+      type: "like",
+      message: `${req.user.username} liked your comment.`,
+      comment: comment._id,
+    });
   }
 
   return res
@@ -93,6 +110,13 @@ const toggleTweetLike = asyncHandler(async (req, res) => {
     await Like.create({
       tweet: tweetId,
       likedBy: req.user._id,
+    });
+
+    await createNotification({
+      recipient: tweet.owner,
+      sender: req.user._id,
+      type: "like",
+      message: `${req.user.username} liked your tweet`,
     });
 
     isLiked = true;

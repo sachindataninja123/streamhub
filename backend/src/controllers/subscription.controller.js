@@ -37,6 +37,13 @@ const toggleSubscription = asyncHandler(async (req, res) => {
       subscriber: req.user._id,
       channel: channelId,
     });
+
+    await createNotification({
+      recipient: channel._id,
+      sender: req.user._id,
+      type: "subscribe",
+      message: `${req.user.username} subscribed to your channel.`,
+    });
     isSubscribed = true;
   }
 
