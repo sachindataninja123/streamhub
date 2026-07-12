@@ -24,7 +24,7 @@ export const markNotificationAsRead = asyncHandler(async (req, res) => {
     throw new ApiError(400, "Invalid notification Id");
   }
 
-  const notification = await Notification.findByIdAndUpdate(
+  const notification = await Notification.findOneAndUpdate(
     {
       _id: notificationId,
       recipient: req.user._id,
