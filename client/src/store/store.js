@@ -5,6 +5,7 @@ import commentReducer from "./slices/commentSlice";
 import tweetReducer from "./slices/tweetSlice";
 import playlistReducer from "./slices/playlistSlice";
 import notificationReducer from "./slices/notificationSlice";
+import watchLaterReducer from "./slices/watchLaterSlice";
 
 const store = configureStore({
   reducer: {
@@ -14,6 +15,7 @@ const store = configureStore({
     tweet: tweetReducer,
     playlist: playlistReducer,
     notification: notificationReducer,
+    watchLater: watchLaterReducer,
   },
 });
 

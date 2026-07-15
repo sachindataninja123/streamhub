@@ -4,6 +4,7 @@ import { ApiError } from "../utils/ApiError.js";
 import Subscription from "../models/subscription.model.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
+import { createNotification } from "../utils/createNotification.js";
 
 const toggleSubscription = asyncHandler(async (req, res) => {
   const { channelId } = req.params;

@@ -16,6 +16,8 @@ import {
   setNotifications,
 } from "../store/slices/notificationSlice";
 import { getAllNotifications } from "../services/notification.service";
+import { getSavedVideos } from "../services/watchLater.service";
+import { setSavedVideos } from "../store/slices/watchLaterSlice";
 
 const Layout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -23,6 +25,7 @@ const Layout = () => {
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
 
+  // get current user
   useEffect(() => {
     const fetchUser = async () => {
       try {
@@ -39,6 +42,7 @@ const Layout = () => {
     fetchUser();
   }, [dispatch]);
 
+  //fetch to connect socket
   useEffect(() => {
     if (!user?._id) return;
 
@@ -68,6 +72,7 @@ const Layout = () => {
     };
   }, [user?._id, dispatch]);
 
+  // fetch for notifications
   useEffect(() => {
     if (!user?._id) return;
 
@@ -82,6 +87,23 @@ const Layout = () => {
     };
 
     loadNotifications();
+  }, [user?._id, dispatch]);
+
+  // fetch saved for later videos
+  useEffect(() => {
+    if (!user?._id) return;
+
+    const loadSaved = async () => {
+      const res = await getSavedVideos();
+
+      console.log(res.data);
+
+      if (res?.data) {
+        dispatch(setSavedVideos(res?.data));
+      }
+    };
+
+    loadSaved();
   }, [user?._id, dispatch]);
 
   return (

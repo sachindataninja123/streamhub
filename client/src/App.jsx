@@ -19,6 +19,7 @@ import Community from "./pages/Community";
 import MyPostsPage from "./pages/MyPostPage";
 import MyPlaylists from "./pages/MyPlaylists";
 import PlaylistDetails from "./pages/PlaylistDetails";
+import WatchLater from "./pages/WatchLater";
 
 const App = () => {
   return (
@@ -52,6 +53,7 @@ const App = () => {
             path="/playlist/:playlistId"
             element={<PlaylistDetails />}
           />{" "}
+          <Route path="/watch-later" element={<WatchLater />} />
         </Route>
       </Route>
     </Routes>

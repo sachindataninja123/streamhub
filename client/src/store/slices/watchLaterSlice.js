@@ -1,4 +1,3 @@
-// store/slices/watchLaterSlice.js
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
@@ -10,9 +9,11 @@ const watchLaterSlice = createSlice({
   name: "watchLater",
   initialState,
   reducers: {
+    // watchLaterSlice.js
     setSavedVideos: (state, action) => {
-      state.savedVideos = action.payload;
-      state.savedIds = action.payload.map((v) => v._id);
+      const videos = Array.isArray(action.payload) ? action.payload : [];
+      state.savedVideos = videos;
+      state.savedIds = videos.map((v) => v._id);
     },
     addSavedVideo: (state, action) => {
       if (!state.savedIds.includes(action.payload._id)) {

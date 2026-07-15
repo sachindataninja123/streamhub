@@ -58,7 +58,7 @@ export const getWatchLaterVideos = asyncHandler(async (req, res) => {
   return res
     .status(200)
     .json(
-      new ApiResponse(200, { videos: videos }, "Fetched watch later videos")
+      new ApiResponse(200, videos , "Fetched watch later videos")
     );
 });
 

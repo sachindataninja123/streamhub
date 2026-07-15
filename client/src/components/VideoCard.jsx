@@ -1,8 +1,13 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { MoreVertical, ListPlus, Share2, Bookmark } from "lucide-react";
-import { useDispatch } from "react-redux";
+import { MoreVertical, ListPlus, Share2, Bookmark, BookmarkCheck } from "lucide-react";
+import { useDispatch, useSelector } from "react-redux";
 import { openAddToPlaylistModal } from "../store/slices/playlistSlice";
+import {
+  addSavedVideo,
+  removeSavedVideo,
+} from "../store/slices/watchLaterSlice";
+import { toggleSavedForLater } from "../services/watchLater.service";
 
 const timeAgo = (date) => {
   const diff = Math.floor((Date.now() - new Date(date)) / 1000);
@@ -18,6 +23,9 @@ const VideoCard = ({ video }) => {
   const [showMenu, setShowMenu] = useState(false);
   const menuRef = useRef(null);
   const dispatch = useDispatch();
+
+  const { savedIds } = useSelector((state) => state.watchLater);
+  const isSaved = savedIds?.includes(video._id);
 
   useEffect(() => {
     const handler = (e) => {
@@ -44,6 +52,26 @@ const VideoCard = ({ video }) => {
       }
     } catch (err) {
       console.log(err);
+    }
+  };
+
+  const handleToggleSave = async () => {
+    // optimistic update
+    if (isSaved) {
+      dispatch(removeSavedVideo(video._id));
+    } else {
+      dispatch(addSavedVideo(video));
+    }
+
+    const res = await toggleSavedForLater(video._id);
+
+    // reconcile in case the optimistic update was wrong
+    if (res && res.data.saved !== !isSaved) {
+      if (res.data.saved) {
+        dispatch(addSavedVideo(video));
+      } else {
+        dispatch(removeSavedVideo(video._id));
+      }
     }
   };
 
@@ -108,7 +136,7 @@ const VideoCard = ({ video }) => {
               </button>
 
               {showMenu && (
-                <div className="absolute right-0 top-9 w-48 bg-white border border-gray-200 rounded-xl shadow-lg py-1 z-50 animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute right-0 top-9 w-48 bg-white border border-gray-200 rounded-xl shadow-lg py-1 z-50 animate-in fade-in zoom-in-95 duration-100 cursor-pointer">
                   {[
                     {
                       icon: <ListPlus size={15} />,
@@ -119,7 +147,7 @@ const VideoCard = ({ video }) => {
                       },
                     },
                     {
-                      icon: <Share2 size={15} />,
+                      icon: <Share2 size={18} />,
                       label: "Share",
                       action: () => {
                         handleShare();
@@ -127,15 +155,25 @@ const VideoCard = ({ video }) => {
                       },
                     },
                     {
-                      icon: <Bookmark size={15} />,
-                      label: "Save for later",
-                      action: () => setShowMenu(false),
+                      icon: isSaved ? (
+                        <BookmarkCheck size={18} className="text-red-600" />
+                      ) : (
+                        <Bookmark size={18} />
+                      ),
+                      label: isSaved ? "Saved" : "Save for later",
+                      action: () => {
+                        handleToggleSave();
+                        setShowMenu(false);
+                      },
                     },
                   ].map(({ icon, label, action }) => (
                     <button
                       key={label}
-                      onClick={action}
-                      className="flex items-center gap-2.5 w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        action();
+                      }}
+                      className="flex items-center gap-2.5 w-full px-3 py-2 text-base text-gray-700 hover:bg-gray-200 cursor-pointer transition-colors"
                     >
                       <span className="text-gray-400">{icon}</span> {label}
                     </button>

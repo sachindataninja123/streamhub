@@ -11,6 +11,8 @@ import {
   Users,
   ChevronDown,
   Link,
+  ChevronRight,
+  Clock,
 } from "lucide-react";
 import { useSelector } from "react-redux";
 import { useState, useEffect } from "react";
@@ -40,25 +42,17 @@ const Sidebar = ({ isOpen = true }) => {
 
   const link = ({ isActive }) =>
     `flex items-center gap-4 px-3 py-3 rounded-lg text-[15px] font-medium transition-colors w-full text-left
-    ${isActive ? "bg-gray-200 font-semibold" : "hover:bg-gray-100 text-gray-700"}`;
+    ${isActive ? "bg-gray-300 font-semibold" : "hover:bg-gray-200 text-gray-700"}`;
 
   if (!isOpen) return null;
 
   return (
-    <aside className="fixed top-17 left-2 w-60 h-[calc(100vh-68px)] border-r border-gray-200 overflow-y-auto bg-white z-40">
+    <aside className="fixed top-17 left-1 w-60 h-[calc(100vh-68px)] border-r border-gray-200 overflow-y-auto bg-white z-40">
       {/* Main */}
       <NavLink to="/" end className={link}>
         <Home size={20} /> Home
       </NavLink>
-      <NavLink to="/liked" className={link}>
-        <ThumbsUp size={20} /> Liked Videos
-      </NavLink>
-      <NavLink to="/history" className={link}>
-        <History size={20} /> History
-      </NavLink>
-      <NavLink to="/playlist" className={link}>
-        <ListVideo size={20} /> Playlists
-      </NavLink>
+
       <NavLink to="/community" className={link}>
         <Users size={20} /> Community
       </NavLink>
@@ -66,9 +60,17 @@ const Sidebar = ({ isOpen = true }) => {
       <div className="h-px bg-gray-200 my-2" />
 
       {/* Subscriptions */}
-      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide px-3 py-2">
-        Subscriptions
-      </p>
+      <NavLink
+        to="/subscriptions"
+        className="w-full flex items-center  justify-between  hover:bg-gray-200 rounded-lg relative"
+      >
+        <p className="text-md font-semibold text-gray-600  tracking-wide px-3 py-2 ">
+          Subscriptions
+        </p>
+        <p className="absolute right-20 text-gray-500">
+          <ChevronRight size={20} />
+        </p>
+      </NavLink>
 
       {visibleSubs.map((sub) => (
         <NavLink
@@ -112,16 +114,25 @@ const Sidebar = ({ isOpen = true }) => {
       <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide px-3 py-2">
         You
       </p>
-      <NavLink to="/subscriptions" className={link}>
-        <Users size={20} /> Subscriptions
-      </NavLink>
+
       <NavLink to={`/channel/${user?.username}`} className={link}>
         <Tv size={20} /> Your Channel
+      </NavLink>
+      <NavLink to="/history" className={link}>
+        <History size={20} /> History
+      </NavLink>
+      <NavLink to="/playlist" className={link}>
+        <ListVideo size={20} /> Playlists
+      </NavLink>
+      <NavLink to="/watch-later" className={link}>
+      <Clock size={20} /> Watch Later
+      </NavLink>
+      <NavLink to="/liked" className={link}>
+        <ThumbsUp size={20} /> Liked Videos
       </NavLink>
       <NavLink to="/my-videos" className={link}>
         <Clapperboard size={20} /> Your Videos
       </NavLink>
-
       <NavLink to="/profile" className={link}>
         <User size={20} /> Profile
       </NavLink>
