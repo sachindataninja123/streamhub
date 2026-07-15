@@ -10,6 +10,7 @@ import subscriptionRouter from "./routes/subscription.routes.js";
 import playlistRouter from "./routes/playList.routes.js";
 import tweetRouter from "./routes/tweet.routes.js";
 import notificationRouter from "./routes/notification.routes.js";
+import watchLaterRouter from "./routes/watchLater.routes.js";
 
 const app = express();
 
@@ -35,5 +36,6 @@ app.use("/api/v1/subscription", subscriptionRouter);
 app.use("/api/v1/playlists", playlistRouter);
 app.use("/api/v1/tweets", tweetRouter);
 app.use("/api/v1/notifications", notificationRouter);
+app.use("/api/v1/watch-later", watchLaterRouter);
 
 export default app;
