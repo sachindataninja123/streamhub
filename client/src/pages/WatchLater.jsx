@@ -4,8 +4,6 @@ import VideoCard from "../components/VideoCard";
 const WatchLaterPage = () => {
   const { savedVideos } = useSelector((state) => state.watchLater);
 
-  console.log(savedVideos);
-
   return (
     <div className="p-6">
       <h1 className="text-xl font-semibold mb-4">Watch Later</h1>

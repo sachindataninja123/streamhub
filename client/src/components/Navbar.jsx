@@ -305,21 +305,21 @@ const Navbar = ({ onToggleSidebar }) => {
                 <Link
                   to={`/channel/${user?.username}`}
                   onClick={() => setProfileOpen(false)}
-                  className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-gray-50 transition-colors"
+                  className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-gray-100 transition-colors"
                 >
                   My Channel
                 </Link>
                 <Link
                   to="/profile"
                   onClick={() => setProfileOpen(false)}
-                  className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-gray-50 transition-colors"
+                  className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-gray-100 transition-colors"
                 >
                   <Settings size={16} className="text-gray-500" /> Settings
                 </Link>
                 <div className="h-px bg-gray-100 my-1" />
                 <button
                   onClick={handleLogout}
-                  className="flex items-center gap-3 w-full px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors"
+                  className="flex items-center gap-3 w-full px-4 py-2.5 text-sm text-red-600 hover:bg-red-100 transition-colors cursor-pointer"
                 >
                   <LogOut size={16} /> Sign out
                 </button>

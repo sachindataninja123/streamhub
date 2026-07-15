@@ -96,7 +96,6 @@ const Layout = () => {
     const loadSaved = async () => {
       const res = await getSavedVideos();
 
-      console.log(res.data);
 
       if (res?.data) {
         dispatch(setSavedVideos(res?.data));

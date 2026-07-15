@@ -20,7 +20,11 @@ import { toggleSubscription } from "../services/subscription.service";
 import { addComment } from "../services/comments.service";
 import { addCommentSuccess } from "../store/slices/commentSlice";
 import CommentSection from "../components/CommentSection";
-import { openAddToPlaylistModal } from "../store/slices/playlistSlice";
+import { toggleSavedForLater } from "../services/watchLater.service";
+import {
+  addSavedVideo,
+  removeSavedVideo,
+} from "../store/slices/watchLaterSlice";
 
 const VideoPlayer = () => {
   const { videoId } = useParams();
@@ -30,6 +34,9 @@ const VideoPlayer = () => {
   const [showFullDesc, setShowFullDesc] = useState(false);
 
   const { user } = useSelector((state) => state.auth);
+
+  const { savedIds } = useSelector((state) => state.watchLater);
+  const isSaved = savedIds?.includes(currentVideo?._id);
 
   const isOwnChannel = currentVideo?.owner?._id === user?._id;
 
@@ -111,6 +118,24 @@ const VideoPlayer = () => {
     }
   };
 
+  const handleToggleSave = async () => {
+    if (isSaved) {
+      dispatch(removeSavedVideo(currentVideo._id));
+    } else {
+      dispatch(addSavedVideo(currentVideo));
+    }
+
+    const res = await toggleSavedForLater(currentVideo._id);
+
+    if (res && res.data.saved !== !isSaved) {
+      if (res.data.saved) {
+        dispatch(addSavedVideo(currentVideo));
+      } else {
+        dispatch(removeSavedVideo(currentVideo._id));
+      }
+    }
+  };
+
   const suggestedVideos = videos.filter((v) => v._id !== currentVideo._id);
 
   return (
@@ -181,13 +206,15 @@ const VideoPlayer = () => {
               </button>
 
               <button
-                onClick={() =>
-                  dispatch(openAddToPlaylistModal(currentVideo._id))
-                }
-                className="flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 transition-colors px-4 py-2 rounded-full text-sm font-medium cursor-pointer "
+                onClick={handleToggleSave}
+                className={`flex items-center gap-1.5 transition-colors px-4 py-2 rounded-full text-sm font-medium cursor-pointer ${
+                  isSaved
+                    ? "bg-red-100 text-red-600 hover:bg-red-200"
+                    : "bg-gray-100 hover:bg-gray-200"
+                }`}
               >
-                <Plus size={17} />
-                Playlist
+                <Bookmark size={17} fill={isSaved ? "currentColor" : "none"} />
+                {isSaved ? "Saved" : "Save"}
               </button>
 
               {isOwnChannel ? (
