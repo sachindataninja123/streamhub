@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
-
+import { Trash2 } from "lucide-react";
 import VideoCard from "../components/VideoCard";
-import { getWatchHistory } from "../services/auth.service";
+import {
+  getWatchHistory,
+  removeFromHistory,
+  clearWatchHistory,
+} from "../services/history.service";
 
 const History = () => {
   const [history, setHistory] = useState([]);
@@ -19,6 +23,36 @@ const History = () => {
       console.log(error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleRemove = async (videoId) => {
+    // optimistic update
+    const prev = history;
+    setHistory((h) => h.filter((v) => v._id !== videoId));
+
+    try {
+      await removeFromHistory(videoId);
+    } catch (error) {
+      console.log(error);
+      setHistory(prev); // roll back on failure
+    }
+  };
+
+  const handleClearAll = async () => {
+    if (
+      !window.confirm("Clear your entire watch history? This can't be undone.")
+    )
+      return;
+
+    const prev = history;
+    setHistory([]); // optimistic
+
+    try {
+      await clearWatchHistory();
+    } catch (error) {
+      console.log(error);
+      setHistory(prev); // roll back on failure
     }
   };
 
@@ -43,11 +77,21 @@ const History = () => {
     <div className="max-w-7xl mx-auto px-6 py-8">
       <div className="flex items-center justify-between mb-8">
         <h1 className="text-2xl font-semibold text-gray-900">Watch History</h1>
-        {history.length > 0 && (
-          <span className="text-sm text-gray-500">
-            {history.length} video{history.length !== 1 ? "s" : ""}
-          </span>
-        )}
+        <div className="flex items-center gap-4">
+          {history.length > 0 && (
+            <span className="text-sm text-gray-500">
+              {history.length} video{history.length !== 1 ? "s" : ""}
+            </span>
+          )}
+          {history.length > 0 && (
+            <button
+              onClick={handleClearAll}
+              className="flex items-center gap-1.5 text-sm text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+            >
+              <Trash2 size={15} /> Clear all
+            </button>
+          )}
+        </div>
       </div>
 
       {history.length === 0 ? (
@@ -71,17 +115,15 @@ const History = () => {
             No watch history yet
           </h2>
           <p className="text-sm text-gray-500 max-w-sm">
-            Videos you watch will show up here so you can easily find them again.
+            Videos you watch will show up here so you can easily find them
+            again.
           </p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {history.map((video) => (
-            <div
-              key={video._id}
-              className="transition-transform duration-200 "
-            >
-              <VideoCard video={video} />
+            <div key={video._id} className="transition-transform duration-200">
+              <VideoCard video={video} onRemove={handleRemove} />
             </div>
           ))}
         </div>

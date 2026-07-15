@@ -87,13 +87,3 @@ export const getUserChannel = async (username) => {
   }
 };
 
-export const getWatchHistory = async () => {
-  try {
-    const res = await api.get("/users/history");
-
-    return res.data;
-  } catch (error) {
-    console.log("Watch history error :", error);
-    throw error;
-  }
-};

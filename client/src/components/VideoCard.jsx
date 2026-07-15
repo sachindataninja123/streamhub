@@ -1,6 +1,13 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { MoreVertical, ListPlus, Share2, Bookmark, BookmarkCheck } from "lucide-react";
+import {
+  MoreVertical,
+  ListPlus,
+  Share2,
+  Bookmark,
+  BookmarkCheck,
+  X
+} from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { openAddToPlaylistModal } from "../store/slices/playlistSlice";
 import {
@@ -19,7 +26,7 @@ const timeAgo = (date) => {
   return `${Math.floor(diff / 31536000)}y ago`;
 };
 
-const VideoCard = ({ video }) => {
+const VideoCard = ({ video, onRemove }) => {
   const [showMenu, setShowMenu] = useState(false);
   const menuRef = useRef(null);
   const dispatch = useDispatch();
@@ -93,6 +100,20 @@ const VideoCard = ({ video }) => {
             <span className="absolute bottom-2 right-2 bg-black/80 backdrop-blur-sm text-white text-xs font-medium px-1.5 py-0.5 rounded">
               {video.duration}
             </span>
+          )}
+          {/* Remove from history — only shows when onRemove is passed */}
+          {onRemove && (
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onRemove(video._id);
+              }}
+              aria-label="Remove from history"
+              className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/70 hover:bg-black/90 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+            >
+              <X size={14} />
+            </button>
           )}
         </div>
       </Link>
