@@ -2,12 +2,12 @@ import mongoose from "mongoose";
 
 const watchLaterSchema = new mongoose.Schema(
   {
-    userId: {
+    user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
     },
-    videoId: {
+    video: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Video",
       required: true,
@@ -16,7 +16,7 @@ const watchLaterSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-watchLaterSchema.index({ userId: 1, videoId: 1 }, { unique: true });
+watchLaterSchema.index({ user: 1, video: 1 }, { unique: true });
 
 const WatchLater = mongoose.model("WatchLater", watchLaterSchema);
 

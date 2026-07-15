@@ -1,12 +1,11 @@
 import mongoose from "mongoose";
-import { asyncHandler } from "../utils/asyncHandler";
-import WatchLater from "../models/watchLater.model";
-import ApiResponse from "../utils/ApiResponse";
-import { ApiError } from "../utils/ApiError";
+import { asyncHandler } from "../utils/asyncHandler.js";
+import WatchLater from "../models/watchLater.model.js";
+import { ApiResponse } from "../utils/ApiResponse.js";
+import { ApiError } from "../utils/ApiError.js";
 
 export const toggleSaveForLater = asyncHandler(async (req, res) => {
   const { videoId } = req.params;
-
   const userId = req.user._id;
 
   if (
@@ -63,27 +62,22 @@ export const getWatchLaterVideos = asyncHandler(async (req, res) => {
     );
 });
 
-export const checkIfVideoIsSaved = asyncHandler(async (req, res) => {
+export const checkIsSaved = asyncHandler(async (req, res) => {
   const { videoId } = req.params;
-  const userId = req.user._id;
 
   if (
     !mongoose.Types.ObjectId.isValid(videoId) ||
-    !mongoose.Types.ObjectId.isValid(userId)
+    !mongoose.Types.ObjectId.isValid(req.user._id)
   ) {
     throw new ApiError(400, "Invalid videoId or userId");
   }
 
-  const existingEntry = await WatchLater.findOne({
-    user: userId,
+  const exists = await WatchLater.exists({
+    user: req.user._id,
     video: videoId,
   });
 
-  const isSaved = !!existingEntry;
-
   return res
     .status(200)
-    .json(
-      new ApiResponse(200, { isSaved: isSaved }, "Checked watch later status")
-    );
+    .json(new ApiResponse(200, { saved: !!exists }, "Checked"));
 });
