@@ -11,6 +11,8 @@ import {
   updateAvatarController,
   updateCoverImageController,
   updatePasswordController,
+  removeFromWatchHistory,
+  clearWatchHistory,
 } from "../controllers/user.controller.js";
 import { upload } from "../middlewares/multer.middleware.js";
 import isAuth from "../middlewares/auth.middleware.js";
@@ -53,5 +55,7 @@ userRouter.patch(
 
 userRouter.get("/channel/:username", isAuth, getUserChannelProfile);
 userRouter.get("/history", isAuth, getWatchUserHistory);
+userRouter.delete("/history/:videoId", isAuth, removeFromWatchHistory);
+userRouter.delete("/history", isAuth, clearWatchHistory);
 
 export default userRouter;

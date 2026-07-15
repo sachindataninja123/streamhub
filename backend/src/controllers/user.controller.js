@@ -425,7 +425,7 @@ const getUserChannelProfile = asyncHandler(async (req, res) => {
     },
     {
       $project: {
-        _id : 1,
+        _id: 1,
         fullname: 1,
         email: 1,
         username: 1,
@@ -503,6 +503,33 @@ const getWatchUserHistory = asyncHandler(async (req, res) => {
     );
 });
 
+const removeFromWatchHistory = asyncHandler(async (req, res) => {
+  const { videoId } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(videoId)) {
+    throw new ApiError(400, "Invalid User Id");
+  }
+
+  (await User.findByIdAndUpdate(req.user._id),
+    {
+      $pull: { watchHistory: videoId },
+    });
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, { videoId }, "Removed from watch history"));
+});
+
+const clearWatchHistory = asyncHandler(async (req, res) => {
+  await User.findByIdAndUpdate(req.user._id, {
+    $set: { watchHistory: [] },
+  });
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, null, "Watch history cleared"));
+});
+
 export {
   registerController,
   loginController,
@@ -515,4 +542,6 @@ export {
   updateCoverImageController,
   getUserChannelProfile,
   getWatchUserHistory,
+  removeFromWatchHistory,
+  clearWatchHistory,
 };
