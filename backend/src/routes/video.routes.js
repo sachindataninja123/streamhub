@@ -29,8 +29,10 @@ videoRouter.post(
   uploadVideoController
 );
 
-videoRouter.get("/:videoId", isAuth, getVideoByIdController);
-videoRouter.get("/", isAuth, getAllVideosController);
+videoRouter.get("/", getAllVideosController);
+
+videoRouter.get("/:videoId", getVideoByIdController);
+
 videoRouter.patch("/update/:videoId", isAuth, updateVideoDetails);
 videoRouter.patch(
   "/thumbnail/:videoId",
