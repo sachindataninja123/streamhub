@@ -105,7 +105,7 @@ const loginController = asyncHandler(async (req, res) => {
   const existUser = await User.findOne({
     $or: [{ username }, { email }],
   }).select("+password");
-  
+
   if (!existUser) {
     throw new ApiError(404, "User does'nt exist!");
   }
@@ -124,9 +124,9 @@ const loginController = asyncHandler(async (req, res) => {
 
   const options = {
     httpOnly: true,
-    secure: true,
+    secure: true, // MUST be true when sameSite is 'none'
+    sameSite: "none",
   };
-
   return res
     .status(200)
     .cookie("accessToken", accessToken, options)
@@ -200,7 +200,8 @@ const refreshTokenController = asyncHandler(async (req, res) => {
 
     const options = {
       httpOnly: true,
-      secure: true,
+      secure: true, // MUST be true when sameSite is 'none'
+      sameSite: "none",
     };
 
     return res
