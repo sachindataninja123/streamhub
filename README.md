@@ -2,6 +2,8 @@
 
 StreamHub is a full-stack, YouTube-style video sharing platform where users can upload, stream, like, comment on, and organize videos into playlists. It supports subscriptions, community posts, real-time notifications, and watch history — built as a complete social video experience.
 
+🔗 Live: https://streamhub-frontend-8r5z.onrender.com/
+
 ## ✨ Features
 
 - 🔐 **Authentication** — Secure JWT-based auth with hashed passwords (bcrypt), cookie-based sessions
