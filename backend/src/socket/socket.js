@@ -8,7 +8,7 @@ const onlineUsers = new Map();
 export const initializeSocket = (server) => {
   io = new Server(server, {
     cors: {
-      origin: "http://localhost:5173",
+      origin: "https://streamhub-frontend-8r5z.onrender.com",
       credentials: true,
     },
   });
